@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 import { work, workCategories, type WorkItem } from "@/content/work";
 import { Play } from "../icons";
+import { LiteYouTube } from "../LiteYouTube";
 
 export function WorkGrid({ limit, filter = true }: { limit?: number; filter?: boolean }) {
   const [cat, setCat] = useState<string>("All");
@@ -70,6 +71,25 @@ function WorkCard({ item }: { item: WorkItem }) {
       {item.client && <p className="text-sm text-paper/55">{item.client}</p>}
     </>
   );
+  if (item.youtubeId) {
+    return (
+      <motion.article
+        layout
+        initial={{ opacity: 0, scale: 0.96 }}
+        animate={{ opacity: 1, scale: 1 }}
+        exit={{ opacity: 0, scale: 0.96 }}
+        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+      >
+        <div className="relative">
+          <LiteYouTube id={item.youtubeId} title={item.title} aspect="aspect-[4/3]" className="rounded-2xl" />
+          <span className="pointer-events-none absolute top-4 left-4 rounded-full bg-black/40 px-3 py-1 text-xs tracking-wide backdrop-blur">
+            {item.category}
+          </span>
+        </div>
+        <h3 className="mt-4 text-lg font-medium">{item.title}</h3>
+      </motion.article>
+    );
+  }
   return (
     <motion.article
       layout

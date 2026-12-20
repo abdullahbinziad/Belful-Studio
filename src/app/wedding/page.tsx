@@ -5,7 +5,8 @@ import { Faq, PackageGrid } from "@/components/sections/Blocks";
 import { getService } from "@/content/services";
 import { packages } from "@/content/packages";
 import { site, whatsappLink } from "@/content/site";
-import { work } from "@/content/work";
+import { work, youtubeThumb, youtubeUrl } from "@/content/work";
+import { LiteYouTube } from "@/components/LiteYouTube";
 import { ArrowUpRight } from "@/components/icons";
 
 const s = getService("wedding-cinematography")!;
@@ -26,7 +27,7 @@ const events = [
 
 export default function WeddingPage() {
   const pkg = packages.filter((p) => p.concern === "wedding");
-  const films = work.filter((w) => w.category === "Wedding");
+  const films = work.filter((w) => w.category === "Wedding" && w.youtubeId);
   return (
     <div className="bg-ivory text-rose-ink">
       <JsonLd
@@ -42,6 +43,14 @@ export default function WeddingPage() {
               provider: { "@type": "Organization", name: "Belful Wedding", parentOrganization: { "@id": `${site.url}/#org` } },
               areaServed: site.areaServed.map((a) => ({ "@type": "Place", name: a })),
             },
+            ...films.map((f) => ({
+              "@type": "VideoObject",
+              name: f.title,
+              description: `${f.title}. Wedding film by Belful Wedding, Bangladesh.`,
+              thumbnailUrl: youtubeThumb(f.youtubeId!),
+              embedUrl: `https://www.youtube.com/embed/${f.youtubeId}`,
+              contentUrl: youtubeUrl(f.youtubeId!),
+            })),
             {
               "@type": "FAQPage",
               mainEntity: s.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
@@ -137,14 +146,12 @@ export default function WeddingPage() {
         <section className="py-16 md:py-28">
           <Container>
             <h2 className="font-serif text-5xl leading-none md:text-6xl">Recent <span className="italic text-rose">films</span></h2>
-            <div className="mt-12 grid gap-5 md:grid-cols-2">
-              {films.map((f) => (
-                <div key={f.title} className="grain relative aspect-video overflow-hidden rounded-[2rem]" style={{ backgroundColor: f.tone }}>
-                  <div aria-hidden="true" className="absolute top-1/4 left-1/3 size-1/2 rounded-full bg-gold/30 blur-3xl" />
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-7">
-                    <h3 className="font-serif text-3xl italic text-ivory">{f.title}</h3>
-                  </div>
-                </div>
+            <div className="mt-12 grid gap-8 md:grid-cols-2">
+              {films.map((f, i) => (
+                <Reveal key={f.youtubeId} delay={(i % 2) * 0.1} className={i === 0 && films.length % 2 === 1 ? "md:col-span-2" : ""}>
+                  <LiteYouTube id={f.youtubeId!} title={f.title} className="rounded-[2rem] shadow-2xl shadow-rose-ink/20" />
+                  <h3 className="mt-5 font-serif text-3xl italic">{f.title}</h3>
+                </Reveal>
               ))}
             </div>
           </Container>
