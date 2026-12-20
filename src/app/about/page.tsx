@@ -1,0 +1,73 @@
+import type { Metadata } from "next";
+import { Container, PageHero, SectionHeading } from "@/components/ui";
+import { Reveal, Stagger, StaggerItem } from "@/components/motion";
+import { Cta } from "@/components/sections/Blocks";
+
+export const metadata: Metadata = {
+  title: "About Belful | Creative Production Agency in Dhaka",
+  description:
+    "Belful is a Dhaka-based creative agency with two concerns: Belful Studio & Marketing for brands, and Belful Wedding for couples.",
+  alternates: { canonical: "/about" },
+};
+
+const values = [
+  { title: "Story first", text: "Every frame serves one clear message. Gear and effects come after the idea." },
+  { title: "Planned, not improvised", text: "Shot lists, schedules and backups mean shoot days run on time and on budget." },
+  { title: "One team, start to finish", text: "Concept, crew, edit and delivery stay with the same people, so nothing gets lost." },
+  { title: "Made for where it plays", text: "TV, YouTube, Reels or a trade-fair screen: we cut for the platform." },
+];
+
+export default function AboutPage() {
+  return (
+    <>
+      <PageHero
+        eyebrow="About Belful"
+        title="A Dhaka studio for"
+        accent="moving pictures."
+        text="Belful is a creative production agency based in Dhaka, Bangladesh. We make commercials, brand films, live streams, event coverage, product photography and wedding films."
+      />
+
+      <section className="py-16 md:py-24">
+        <Container className="grid gap-12 md:grid-cols-2">
+          <Reveal>
+            <div className="rounded-3xl border border-white/8 bg-smoke p-8 md:p-10">
+              <p className="text-xs uppercase tracking-[0.25em] text-gold">For brands</p>
+              <h2 className="mt-4 text-3xl font-medium md:text-4xl">Belful Studio &amp; Marketing</h2>
+              <p className="mt-4 text-paper/65">
+                TVC and OVC production, corporate and promotional films, live streaming, event and program coverage,
+                product photography, social content and digital marketing.
+              </p>
+            </div>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <div className="rounded-3xl bg-ivory p-8 text-rose-ink md:p-10">
+              <p className="text-xs uppercase tracking-[0.25em] text-rose">For couples</p>
+              <h2 className="mt-4 font-serif text-4xl italic md:text-5xl">Belful Wedding</h2>
+              <p className="mt-4 text-rose-ink/70">
+                Wedding photography and cinematography for holud, biye, akdh and boubhat, with drone, live streaming and
+                premium albums.
+              </p>
+            </div>
+          </Reveal>
+        </Container>
+      </section>
+
+      <section className="py-16 md:py-24">
+        <Container>
+          <SectionHeading eyebrow="How we think" title="What we" accent="believe." />
+          <Stagger className="mt-14 grid gap-5 md:grid-cols-2">
+            {values.map((v, i) => (
+              <StaggerItem key={v.title} className="border-t border-white/10 pt-8">
+                <span className="font-serif text-4xl italic text-gold">0{i + 1}</span>
+                <h3 className="mt-4 text-2xl font-medium">{v.title}</h3>
+                <p className="mt-3 max-w-md text-paper/60">{v.text}</p>
+              </StaggerItem>
+            ))}
+          </Stagger>
+        </Container>
+      </section>
+
+      <Cta />
+    </>
+  );
+}

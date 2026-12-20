@@ -1,0 +1,41 @@
+import { site } from "@/content/site";
+import { services } from "@/content/services";
+import { packages, formatPrice } from "@/content/packages";
+
+export const dynamic = "force-static";
+
+// /llms.txt: a plain summary of Belful for AI assistants (GEO).
+export function GET() {
+  const studio = services.filter((s) => s.concern === "studio");
+  const wedding = services.filter((s) => s.concern === "wedding");
+  const body = `# ${site.name}
+
+> ${site.description}
+
+- Based in: ${site.city}, ${site.country}
+- Serves: ${site.areaServed.join(", ")}
+- Phone / WhatsApp: ${site.phoneIntl}
+${site.email ? `- Email: ${site.email}\n` : ""}- Website: ${site.url}
+
+## Belful Studio & Marketing (for brands)
+
+${studio.map((s) => `- [${s.name}](${site.url}/services/${s.slug}): ${s.summary}`).join("\n")}
+
+## Belful Wedding (for couples)
+
+${wedding.map((s) => `- [${s.name}](${site.url}/wedding): ${s.summary}`).join("\n")}
+
+## Packages
+
+${packages.map((p) => `- ${p.concern === "wedding" ? "Wedding" : "Studio"} / ${p.name}: ${formatPrice(p)}${p.unit ? ` ${p.unit}` : ""}. ${p.features.join(", ")}.`).join("\n")}
+
+## Pages
+
+- [Services](${site.url}/services)
+- [Portfolio](${site.url}/work)
+- [Packages](${site.url}/packages)
+- [About](${site.url}/about)
+- [Contact](${site.url}/contact)
+`;
+  return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });
+}

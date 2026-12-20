@@ -1,0 +1,122 @@
+import type { Metadata, Viewport } from "next";
+import { Inter_Tight, Instrument_Serif } from "next/font/google";
+import "./globals.css";
+import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { MobileBar } from "@/components/MobileBar";
+import { SmoothScroll } from "@/components/SmoothScroll";
+import { MotionProvider } from "@/components/MotionProvider";
+import { JsonLd } from "@/components/ui";
+import { sameAs, site } from "@/content/site";
+import { services } from "@/content/services";
+
+const sans = Inter_Tight({ variable: "--font-inter-tight", subsets: ["latin"], display: "swap" });
+const serif = Instrument_Serif({
+  variable: "--font-instrument-serif",
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  title: {
+    default: "Belful | Video Production, TVC & Live Streaming Agency in Dhaka",
+    template: "%s",
+  },
+  description: site.description,
+  applicationName: site.name,
+  keywords: [
+    "video production company in Dhaka",
+    "TVC production Bangladesh",
+    "live streaming service Dhaka",
+    "event coverage Dhaka",
+    "product photography Dhaka",
+    "wedding cinematography Dhaka",
+    "creative agency Bangladesh",
+  ],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: site.name,
+    locale: "en_BD",
+    url: "/",
+  },
+  twitter: { card: "summary_large_image" },
+  robots: { index: true, follow: true, "max-image-preview": "large", "max-video-preview": -1 },
+  formatDetection: { telephone: true },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0a0a0b",
+  colorScheme: "dark",
+};
+
+const orgSchema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["Organization", "ProfessionalService"],
+      "@id": `${site.url}/#org`,
+      name: site.name,
+      legalName: site.legalName,
+      url: site.url,
+      logo: `${site.url}/icon.svg`,
+      image: `${site.url}/opengraph-image`,
+      description: site.description,
+      telephone: site.phoneIntl,
+      ...(site.email ? { email: site.email } : {}),
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: site.city,
+        addressCountry: site.countryCode,
+      },
+      areaServed: site.areaServed.map((a) => ({ "@type": "Place", name: a })),
+      openingHours: "Sa-Th 10:00-20:00",
+      priceRange: "৳৳",
+      sameAs: sameAs(),
+      subOrganization: {
+        "@type": "Organization",
+        name: "Belful Wedding",
+        url: `${site.url}/wedding`,
+      },
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "Belful services",
+        itemListElement: services.map((s) => ({
+          "@type": "Offer",
+          itemOffered: { "@type": "Service", name: s.name, url: `${site.url}/services/${s.slug}` },
+        })),
+      },
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${site.url}/#website`,
+      url: site.url,
+      name: site.name,
+      publisher: { "@id": `${site.url}/#org` },
+      inLanguage: "en",
+    },
+  ],
+};
+
+export default function RootLayout({ children }: LayoutProps<"/">) {
+  return (
+    <html lang="en" className={`${sans.variable} ${serif.variable} antialiased`}>
+      <body className="min-h-screen">
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-gold focus:px-4 focus:py-2 focus:text-ink">
+          Skip to content
+        </a>
+        <JsonLd data={orgSchema} />
+        <SmoothScroll />
+        <MotionProvider>
+          <Header />
+          <main id="main">{children}</main>
+          <Footer />
+          <MobileBar />
+        </MotionProvider>
+      </body>
+    </html>
+  );
+}
