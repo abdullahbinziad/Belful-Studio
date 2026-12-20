@@ -8,6 +8,7 @@ export const workCategories = [
   "Event",
   "Product",
   "Wedding",
+  "News Media",
 ] as const;
 
 export type WorkCategory = (typeof workCategories)[number];
@@ -15,7 +16,7 @@ export type WorkCategory = (typeof workCategories)[number];
 export type WorkItem = {
   title: string;
   category: WorkCategory;
-  client?: string;
+  client?: string; // shown under the title, e.g. the media partner
   year?: string;
   videoUrl?: string; // YouTube link
   youtubeId?: string; // YouTube video id: shows the real thumbnail and plays inline
@@ -24,6 +25,13 @@ export type WorkItem = {
 };
 
 export const work: WorkItem[] = [
+  {
+    title: "Interview: Nazrul Islam Bhuiyan, Ashiyan Group",
+    category: "News Media",
+    client: "Daily Manobkantha",
+    youtubeId: "yUt2RX_0GwY",
+    tone: "#1d2a33",
+  },
   { title: "Product launch commercial", category: "TVC", tone: "#3b2a1a" },
   { title: "Company profile film", category: "Corporate", tone: "#1d2a33" },
   { title: "Annual conference live stream", category: "Live Stream", tone: "#2b1d33" },

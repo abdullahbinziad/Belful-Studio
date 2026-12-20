@@ -87,6 +87,7 @@ function WorkCard({ item }: { item: WorkItem }) {
           </span>
         </div>
         <h3 className="mt-4 text-lg font-medium">{item.title}</h3>
+        {item.client && <p className="text-sm text-paper/55">{item.client}</p>}
       </motion.article>
     );
   }
