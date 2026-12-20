@@ -31,10 +31,13 @@ To show the real showreel, pass a YouTube id: `<Showreel videoId="..." />` in `s
 - JSON-LD: Organization/ProfessionalService, Service, FAQPage, BreadcrumbList
 - `/sitemap.xml`, `/robots.txt` (AI crawlers allowed), `/llms.txt`, generated Open Graph image
 
-## Deploy on Dokploy
+## Deploy on Dokploy (Compose)
 
-1. In Dokploy create an **Application** from this GitHub repo, branch `main`.
-2. Build type: **Dockerfile** (the repo's `Dockerfile`).
-3. Add build arg / env `NEXT_PUBLIC_SITE_URL=https://your-domain.com` (used for canonical URLs, sitemap and schema).
-4. Container port: **3000**. Add the domain and enable HTTPS (Let's Encrypt).
-5. Turn on auto-deploy so each push to `main` redeploys.
+1. In Dokploy create a **Compose** service from this GitHub repo, branch `main`.
+2. Compose type: **Docker Compose**, compose path: `./docker-compose.yml`.
+3. Environment tab: `NEXT_PUBLIC_SITE_URL=https://your-domain.com` (used for canonical URLs, sitemap and schema).
+4. Domains tab: **Add Domain**, service `web`, container port `3000`, HTTPS on with Let's Encrypt.
+   Point the domain's DNS `A` record at the server first.
+5. Deploy. Turn on auto-deploy so each push to `main` redeploys.
+
+New services (API, database, CMS) go in `docker-compose.yml` next to `web`.
