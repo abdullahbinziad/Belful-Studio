@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import crewPhoto from "../../../public/images/belful-camera-crew-dhaka-event.webp";
 import { Container, PageHero, SectionHeading } from "@/components/ui";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion";
 import { Cta } from "@/components/sections/Blocks";
@@ -49,6 +51,40 @@ export default function AboutPage() {
               </p>
             </div>
           </Reveal>
+        </Container>
+      </section>
+
+      <section className="py-16 md:py-24">
+        <Container className="grid items-center gap-12 md:grid-cols-12">
+          <Reveal className="md:col-span-6">
+            <figure className="relative overflow-hidden rounded-3xl">
+              <Image
+                src={crewPhoto}
+                alt="Belful camera operator setting up a cinema camera on a tripod at an outdoor event in Bangladesh"
+                placeholder="blur"
+                sizes="(min-width: 768px) 50vw, 100vw"
+                className="h-auto w-full"
+              />
+              <figcaption className="absolute bottom-4 left-4 rounded-full bg-black/50 px-4 py-2 text-xs tracking-wide backdrop-blur">
+                On location · Event coverage
+              </figcaption>
+            </figure>
+          </Reveal>
+          <div className="md:col-span-6">
+            <SectionHeading
+              eyebrow="Behind the scenes"
+              title="The crew behind"
+              accent="the camera."
+              text="Every Belful shoot is run by people who plan the frames before the day: camera positions, lighting, audio and backups. On location, that means setups go up fast and the important moments are never missed."
+            />
+            <Reveal delay={0.2}>
+              <ul className="mt-8 grid grid-cols-2 gap-3 text-sm text-paper/75">
+                {["Cinema and mirrorless cameras", "Fluid-head tripods and gimbals", "Multi-camera event setups", "Wireless audio and live switching"].map((x) => (
+                  <li key={x} className="rounded-2xl border border-white/10 p-4">{x}</li>
+                ))}
+              </ul>
+            </Reveal>
+          </div>
         </Container>
       </section>
 
