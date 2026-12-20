@@ -33,6 +33,9 @@ export const work: WorkItem[] = [
   { title: "Eid campaign OVC", category: "TVC", tone: "#1a2633" },
   { title: "Samir & Oishee: Wedding Cinematography", category: "Wedding", youtubeId: "Bm6i0EYXof0", tone: "#33261d" },
   { title: "Takey Olpo Kachhe Dakchhi: Couple Film", category: "Wedding", youtubeId: "pFqCjWsR7PI", tone: "#2f2032" },
+  { title: "Pooja & Ravi: Varmala Reel", category: "Wedding", youtubeId: "S1rfKozd0x8", tone: "#3d2b1e" },
+  { title: "Vasudha & Ashish: Baby Shower Highlights", category: "Wedding", youtubeId: "U8crcPhUn04", tone: "#4a1c24" },
+  { title: "Hrutvija & Arjun: Wedding Teaser", category: "Wedding", youtubeId: "ZZCY6CHKYJU", tone: "#5b2a22" },
   { title: "Factory walkthrough", category: "Corporate", tone: "#1f2b2b" },
 ];
 
