@@ -1,5 +1,5 @@
 import type { StaticImageData } from "next/image";
-import portrait from "../../public/images/production/ai-summit-portrait.webp";
+import abdullahPortrait from "../../public/images/team/abdullah-bin-ziad.webp";
 
 export type TeamMember = {
   id: string;
@@ -11,7 +11,15 @@ export type TeamMember = {
 };
 
 /** Add confirmed team members here. Both the home carousel and /team use this roster. */
-export const teamMembers: TeamMember[] = [];
+export const teamMembers: TeamMember[] = [
+  {
+    id: "abdullah-bin-ziad",
+    name: "Abdullah Bin Ziad",
+    designation: "Content Producer and Business Development Lead",
+    image: abdullahPortrait,
+    imagePosition: "50% 38%",
+  },
+];
 
 // Clearly-labelled layout previews shown until the actual team roster is supplied.
 // The supplied Renoun Studio portrait is reused without assigning an unconfirmed job title.
@@ -20,7 +28,7 @@ const previewMembers: TeamMember[] = [
     id: "profile-preview",
     name: "Abdullah Bin Ziad",
     designation: "Designation to be confirmed",
-    image: portrait,
+    image: abdullahPortrait,
     imagePosition: "50% 35%",
     pending: true,
   },
