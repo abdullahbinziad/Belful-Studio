@@ -3,7 +3,7 @@ import { Container, PageHero } from "@/components/ui";
 import { Reveal } from "@/components/motion";
 import { ContactForm } from "@/components/sections/ContactForm";
 import { site, telLink, whatsappLink } from "@/content/site";
-import { Mail, Phone, Pin, WhatsApp } from "@/components/icons";
+import { Globe, Mail, Phone, Pin, WhatsApp } from "@/components/icons";
 
 export const metadata: Metadata = {
   title: "Contact Renoun Studio | Get a Video Production Quote in Dhaka",
@@ -16,6 +16,7 @@ export default function ContactPage() {
     { icon: <Phone />, label: "Call", value: site.phone, href: telLink() },
     { icon: <WhatsApp />, label: "WhatsApp", value: site.phone, href: whatsappLink() },
     ...(site.email ? [{ icon: <Mail />, label: "Email", value: site.email, href: `mailto:${site.email}` }] : []),
+    { icon: <Globe />, label: "Website", value: site.websiteLabel, href: site.website },
     { icon: <Pin />, label: "Studio", value: `${site.city}, ${site.country}` },
   ];
   return (
@@ -37,9 +38,9 @@ export default function ContactPage() {
                 const inner = (
                   <>
                     <span className="grid size-12 shrink-0 place-items-center rounded-full bg-coral text-ink">{it.icon}</span>
-                    <span>
+                    <span className="min-w-0">
                       <span className="block text-sm text-paper/50">{it.label}</span>
-                      <span className="block text-lg">{it.value}</span>
+                      <span className="block break-words text-lg">{it.value}</span>
                     </span>
                   </>
                 );

@@ -10,7 +10,7 @@ import { Cta, Faq } from "@/components/sections/Blocks";
 import { Container, SectionHeading, ButtonLink, JsonLd } from "@/components/ui";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion";
 import { ArrowUpRight } from "@/components/icons";
-import { concerns } from "@/content/site";
+import { concerns, site } from "@/content/site";
 import { productionProcess, studioServices } from "@/content/services";
 
 const homeFaqs = [
@@ -24,7 +24,7 @@ const homeFaqs = [
   },
   {
     q: "How do I get a quote?",
-    a: "Send your brief through the contact form or WhatsApp us at 01772065894. Share the type of video, date, location and rough budget, and we reply with a plan and a quote.",
+    a: `Send your brief through the contact form or WhatsApp us at ${site.phone}. Share the type of video, date, location and rough budget, and we reply with a plan and a quote.`,
   },
   {
     q: "How much does video production cost in Bangladesh?",

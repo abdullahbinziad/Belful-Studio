@@ -8,10 +8,12 @@ export const site = {
   description:
     "Renoun Studio is a Dhaka-based creative agency for video production, TVC and OVC, live streaming, event coverage, product photography and wedding cinematography across Bangladesh.",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://belful.com").replace(/\/$/, ""),
-  phone: "01772065894",
-  phoneIntl: "+8801772065894",
-  whatsapp: "8801772065894",
-  email: "", // add the business email when ready
+  phone: "+880 1957 515275",
+  phoneIntl: "+8801957515275",
+  whatsapp: "8801957515275",
+  email: "renounstudio@gmail.com",
+  website: "https://www.renounstudio.com",
+  websiteLabel: "www.renounstudio.com",
   city: "Dhaka",
   country: "Bangladesh",
   countryCode: "BD",

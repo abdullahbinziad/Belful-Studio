@@ -61,3 +61,11 @@ export const Pin = ({ className = "size-5" }: P) => (
     <circle cx="12" cy="9" r="2.5" />
   </svg>
 );
+
+export const Globe = ({ className = "size-5" }: P) => (
+  <svg viewBox="0 0 24 24" className={className} {...base}>
+    <circle cx="12" cy="12" r="9" />
+    <ellipse cx="12" cy="12" rx="4" ry="9" />
+    <path d="M3 12h18M5 7h14M5 17h14" />
+  </svg>
+);

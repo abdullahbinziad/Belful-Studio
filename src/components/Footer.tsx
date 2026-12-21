@@ -19,6 +19,7 @@ export function Footer() {
                 WhatsApp us
               </a>
               {site.email && <a href={`mailto:${site.email}`} className="hover:text-coral">{site.email}</a>}
+              <a href={site.website} target="_blank" rel="noopener noreferrer" className="break-words hover:text-coral">{site.websiteLabel}</a>
               <span className="text-paper/50">{site.city}, {site.country}</span>
             </div>
           </div>

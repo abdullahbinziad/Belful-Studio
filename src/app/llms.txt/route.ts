@@ -15,7 +15,7 @@ export function GET() {
 - Based in: ${site.city}, ${site.country}
 - Serves: ${site.areaServed.join(", ")}
 - Phone / WhatsApp: ${site.phoneIntl}
-${site.email ? `- Email: ${site.email}\n` : ""}- Website: ${site.url}
+${site.email ? `- Email: ${site.email}\n` : ""}- Website: ${site.website}
 
 ## Renoun Studio (for brands)
 
