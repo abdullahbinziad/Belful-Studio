@@ -20,8 +20,16 @@ async function api(action, data, expected = 200) {
 }
 (async () => {
   await api("load", {}, 401);
-  await api("login", { password: "bad" }, 401);
-  const s = await api("login", { password: process.env.STUDIO_ADMIN_KEY });
+  await api("login", { username: "admin", password: "x".repeat(64) }, 401);
+  await api(
+    "login",
+    { username: "other", password: process.env.STUDIO_ADMIN_KEY },
+    401,
+  );
+  const s = await api("login", {
+    username: "admin",
+    password: process.env.STUDIO_ADMIN_KEY,
+  });
   console.log(Object.keys(s.body), s.body.clients.length);
   const { url } = await api(
     "upload",

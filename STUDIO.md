@@ -6,11 +6,11 @@ Use the Compose project with the web service behind HTTPS on port 3000. Preserve
 
 For an existing PostgreSQL server run the web service separately with DATABASE_URL and STUDIO_ADMIN_KEY. Use a dedicated database and a role with table creation rights. For local development put these values in .env.local and run npm ci and npm run dev. Do not use production credentials in development.
 
-On the first request the server creates tables and seeds the existing content once. Without a database the public pages show bundled defaults and editing is disabled. A database outage also falls back to bundled content, which may be outdated. Check the logs and restore connectivity before publishing.
+At startup the server seeds the admin account. On the first content request the server creates content tables and seeds the existing content once. Without a database the public pages show bundled defaults and editing is disabled. A database outage during startup blocks initialization. A later outage falls back to bundled content, which may be outdated. Check the logs and restore connectivity before publishing.
 
 ## Editing
 
-Open /admin and sign in with STUDIO_ADMIN_KEY. This is one shared administrator account. Sessions last eight hours. Rotate the key and restart the web service to invalidate sessions. Limit login traffic at the reverse proxy.
+Open /admin and sign in as admin with the original STUDIO_ADMIN_KEY password. Redeploying preserves that account. Sessions last eight hours. To revoke all sessions, run `DELETE FROM studio_sessions;` in the studio database. Limit login traffic at the reverse proxy.
 
 Select a section, search, add or edit an entry and use the arrows for ordering. Done returns to the list. Draft changes stay in the browser tab until Publish all writes a new revision. Previous version loads the preceding snapshot into the editor for review. Discard cancels edits. Reloading loses unpublished edits. A stale publish fails with 409 to protect more recent work.
 

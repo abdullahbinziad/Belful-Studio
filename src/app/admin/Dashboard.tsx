@@ -135,14 +135,30 @@ export default function Dashboard() {
         <form
           onSubmit={(e) => {
             e.preventDefault();
-            const password = new FormData(e.currentTarget).get("key");
-            run(async () => load(await api("login", { password })));
+            const data = new FormData(e.currentTarget);
+            run(async () =>
+              load(
+                await api("login", {
+                  username: data.get("username"),
+                  password: data.get("key"),
+                }),
+              ),
+            );
           }}
         >
           <small>RENOUN / ADMIN</small>
           <h1>Studio desk</h1>
           <label>
-            Access key
+            Username
+            <input
+              name="username"
+              defaultValue="admin"
+              autoComplete="username"
+              required
+            />
+          </label>
+          <label>
+            Password
             <input
               name="key"
               type="password"

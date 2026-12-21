@@ -1,18 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
-import {
-  createHash,
-  randomBytes,
-  randomUUID,
-  timingSafeEqual,
-} from "node:crypto";
+import { createHash, randomBytes, randomUUID } from "node:crypto";
+import { authenticate } from "@/cms/admin";
 import { database, latest, schema } from "@/cms/store";
 const hash = (s: string) => createHash("sha256").update(s).digest();
 const fail = (error: string, status = 400) =>
   NextResponse.json({ error }, { status });
 export async function POST(req: NextRequest) {
-  const secret = process.env.STUDIO_ADMIN_KEY;
-  if (!secret || secret.length < 32 || !process.env.DATABASE_URL)
-    return fail("Configure DATABASE_URL and STUDIO_ADMIN_KEY first.", 503);
+  if (!process.env.DATABASE_URL)
+    return fail("Configure DATABASE_URL first.", 503);
   if (
     req.headers.get("x-studio") !== "1" ||
     !URL.canParse(req.headers.get("origin") ?? "") ||
@@ -24,15 +19,12 @@ export async function POST(req: NextRequest) {
     return fail("Maximum 3 MB", 413);
   try {
     const db = await database();
-    const key = (s: string) => hash(secret + "-" + s).toString("hex");
+    const key = (s: string) => hash("studio-admin-v2:" + s).toString("hex");
     const token = key(req.cookies.get("studio")?.value ?? "");
     if (action === "login") {
-      const { password } = await req.json();
-      if (
-        typeof password !== "string" ||
-        !timingSafeEqual(hash(password), hash(secret))
-      )
-        return fail("Incorrect access key", 401);
+      const { username, password } = await req.json();
+      if (!(await authenticate(db, username, password)))
+        return fail("Incorrect username or password", 401);
       const raw = randomBytes(32).toString("hex");
       await db`delete from studio_sessions where expires<=now()`;
       await db`insert into studio_sessions values(${key(raw)},now()+interval '8 hours')`;
