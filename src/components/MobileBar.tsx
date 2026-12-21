@@ -17,7 +17,7 @@ export function MobileBar() {
       >
         <WhatsApp className="size-4" /> WhatsApp
       </a>
-      <Link href="/contact" className="flex min-h-11 items-center justify-center rounded-full bg-gold text-sm font-semibold text-ink">
+      <Link href="/contact" className="flex min-h-11 items-center justify-center rounded-full bg-coral text-sm font-semibold text-ink">
         Quote
       </Link>
     </div>

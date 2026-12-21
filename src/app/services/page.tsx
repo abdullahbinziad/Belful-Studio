@@ -5,9 +5,9 @@ import { Cta } from "@/components/sections/Blocks";
 import { studioServices } from "@/content/services";
 
 export const metadata: Metadata = {
-  title: "Video Production Services in Dhaka | TVC, Live Streaming, Events | Belful",
+  title: "Video Production Services in Dhaka | TVC, Live Streaming, Events | Renoun Studio",
   description:
-    "All Belful services: TVC and OVC production, corporate video, live streaming, event coverage, product photography, social media content and digital marketing in Dhaka.",
+    "All Renoun Studio services: TVC and OVC production, corporate video, live streaming, event coverage, product photography, social media content and digital marketing in Dhaka.",
   alternates: { canonical: "/services" },
 };
 
@@ -15,10 +15,10 @@ export default function ServicesPage() {
   return (
     <>
       <PageHero
-        eyebrow="Belful Studio & Marketing"
+        eyebrow="Renoun Studio"
         title="Video production services"
         accent="in Dhaka."
-        text="Belful Studio & Marketing produces commercials, brand films, live streams, event coverage, product photography and social content for businesses across Bangladesh."
+        text="Renoun Studio produces commercials, brand films, live streams, event coverage, product photography and social content for businesses across Bangladesh."
       />
       <section className="pb-10">
         <Container>

@@ -9,7 +9,7 @@ export function Container({ children, className = "" }: { children: ReactNode; c
 
 export function Eyebrow({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <p className={`flex items-center gap-3 text-xs font-medium uppercase tracking-[0.25em] text-gold ${className}`}>
+    <p className={`flex items-center gap-3 text-xs font-medium uppercase tracking-[0.25em] text-coral ${className}`}>
       <span className="h-px w-8 bg-current" aria-hidden="true" />
       {children}
     </p>
@@ -37,7 +37,7 @@ export function SectionHeading({
         {accent && (
           <>
             {" "}
-            <SplitWords text={accent} className="font-serif italic text-gold" delay={0.2} />
+            <SplitWords text={accent} className="font-serif italic text-coral" delay={0.2} />
           </>
         )}
       </h2>
@@ -53,17 +53,17 @@ export function SectionHeading({
 export function ButtonLink({
   href,
   children,
-  variant = "gold",
+  variant = "coral",
   external,
 }: {
   href: string;
   children: ReactNode;
-  variant?: "gold" | "ghost";
+  variant?: "coral" | "ghost";
   external?: boolean;
 }) {
   const cls =
-    variant === "gold"
-      ? "bg-gold text-ink hover:bg-paper"
+    variant === "coral"
+      ? "bg-coral text-ink hover:bg-paper"
       : "border border-white/20 text-paper hover:border-paper hover:bg-white/5";
   const inner = (
     <>
@@ -93,7 +93,7 @@ export function JsonLd({ data }: { data: object }) {
 export function PageHero({ eyebrow, title, accent, text }: { eyebrow: string; title: string; accent?: string; text: string }) {
   return (
     <section className="relative overflow-hidden pt-36 pb-16 md:pt-48 md:pb-24">
-      <div aria-hidden="true" className="absolute -top-40 right-[-10%] size-[42rem] rounded-full bg-gold/10 blur-[120px] animate-float" />
+      <div aria-hidden="true" className="absolute -top-40 right-[-10%] size-[42rem] rounded-full bg-coral/10 blur-[120px] animate-float" />
       <Container className="relative">
         <Reveal><Eyebrow>{eyebrow}</Eyebrow></Reveal>
         <h1 className="mt-6 max-w-5xl text-5xl leading-[0.98] font-medium tracking-tight md:text-8xl">
@@ -101,7 +101,7 @@ export function PageHero({ eyebrow, title, accent, text }: { eyebrow: string; ti
           {accent && (
             <>
               {" "}
-              <SplitWords text={accent} className="font-serif italic text-gold" delay={0.25} />
+              <SplitWords text={accent} className="font-serif italic text-coral" delay={0.25} />
             </>
           )}
         </h1>

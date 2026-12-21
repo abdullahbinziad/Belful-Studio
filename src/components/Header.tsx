@@ -31,15 +31,17 @@ export function Header() {
     document.documentElement.style.overflow = open ? "hidden" : "";
   }, [open]);
 
+  const light = pathname.startsWith("/wedding") && !open;
+
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-        scrolled || pathname.startsWith("/wedding") ? "bg-ink/80 backdrop-blur-xl border-b border-white/5" : "bg-transparent"
+        light ? "bg-ivory/95 text-rose-ink backdrop-blur-xl border-b border-brand/10" : scrolled ? "bg-ink/90 backdrop-blur-xl border-b border-white/5" : "bg-gradient-to-b from-ink/75 to-transparent"
       }`}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:h-20 md:px-8">
         <Link href="/" aria-label={`${site.name} home`} className="relative z-50">
-          <Logo />
+          <Logo variant={light ? "light" : "dark"} />
         </Link>
 
         <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
@@ -49,8 +51,8 @@ export function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`rounded-full px-3 py-2 text-sm transition-colors xl:px-4 ${
-                  active ? "text-paper bg-white/8" : "text-paper/70 hover:text-paper"
+                className={`rounded-full px-3 py-2 text-sm transition-colors xl:px-3 ${
+                  light ? (active ? "text-brand bg-brand/8" : "text-rose-ink/70 hover:text-brand") : (active ? "text-paper bg-white/8" : "text-paper/70 hover:text-paper")
                 }`}
               >
                 {item.label}
@@ -60,12 +62,12 @@ export function Header() {
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
-          <a href={telLink()} className="text-sm text-paper/70 transition-colors hover:text-paper">
+          <a href={telLink()} className={`hidden 2xl:block text-sm transition-colors ${light ? "text-rose-ink/70 hover:text-brand" : "text-paper/70 hover:text-paper"}`}>
             {site.phone}
           </a>
           <Link
             href="/contact"
-            className="group inline-flex items-center gap-2 rounded-full bg-gold px-5 py-2.5 text-sm font-semibold text-ink transition-transform hover:scale-[1.03]"
+            className="group inline-flex items-center gap-2 rounded-full bg-coral px-5 py-2.5 text-sm font-semibold text-ink transition-transform hover:scale-[1.03]"
           >
             Get a quote
             <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
@@ -78,7 +80,7 @@ export function Header() {
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? "Close menu" : "Open menu"}
-          className="relative z-50 grid size-11 place-items-center rounded-full border border-white/15 lg:hidden"
+          className={`relative z-50 grid size-11 place-items-center rounded-full border lg:hidden ${light ? "border-brand/20" : "border-white/15"}`}
         >
           {open ? <Close className="size-5" /> : <Menu className="size-5" />}
         </button>
@@ -119,7 +121,7 @@ export function Header() {
                 href={whatsappLink()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-full bg-gold py-3.5 text-center font-semibold text-ink"
+                className="rounded-full bg-coral py-3.5 text-center font-semibold text-ink"
               >
                 WhatsApp
               </a>

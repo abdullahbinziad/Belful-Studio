@@ -4,7 +4,7 @@ import { packages, formatPrice } from "@/content/packages";
 
 export const dynamic = "force-static";
 
-// /llms.txt: a plain summary of Belful for AI assistants (GEO).
+// /llms.txt: a plain summary of Renoun Studio for AI assistants (GEO).
 export function GET() {
   const studio = services.filter((s) => s.concern === "studio");
   const wedding = services.filter((s) => s.concern === "wedding");
@@ -17,11 +17,11 @@ export function GET() {
 - Phone / WhatsApp: ${site.phoneIntl}
 ${site.email ? `- Email: ${site.email}\n` : ""}- Website: ${site.url}
 
-## Belful Studio & Marketing (for brands)
+## Renoun Studio (for brands)
 
 ${studio.map((s) => `- [${s.name}](${site.url}/services/${s.slug}): ${s.summary}`).join("\n")}
 
-## Belful Wedding (for couples)
+## Renoun Studio Weddings (for couples)
 
 ${wedding.map((s) => `- [${s.name}](${site.url}/wedding): ${s.summary}`).join("\n")}
 
@@ -36,6 +36,7 @@ ${packages.map((p) => `- ${p.concern === "wedding" ? "Wedding" : "Studio"} / ${p
 - [Packages](${site.url}/packages)
 - [About](${site.url}/about)
 - [Team](${site.url}/team)
+- [Clients](${site.url}/clients)
 - [Contact](${site.url}/contact)
 `;
   return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });

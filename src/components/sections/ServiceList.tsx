@@ -37,7 +37,7 @@ export function ServiceList({ items }: { items: Service[] }) {
               </span>
               <span className="mt-2 block max-w-2xl text-sm text-paper/55 md:text-base">{s.tagline}</span>
             </span>
-            <span className="grid size-11 place-items-center rounded-full border border-white/15 transition-all duration-500 group-hover:rotate-45 group-hover:border-gold group-hover:bg-gold group-hover:text-ink md:size-14">
+            <span className="grid size-11 place-items-center rounded-full border border-white/15 transition-all duration-500 group-hover:rotate-45 group-hover:border-coral group-hover:bg-coral group-hover:text-ink md:size-14">
               <ArrowUpRight className="size-5" />
             </span>
           </Link>

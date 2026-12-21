@@ -22,7 +22,7 @@ const serif = Instrument_Serif({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Belful | Video Production, TVC & Live Streaming Agency in Dhaka",
+    default: "Renoun Studio | Video Production, TVC & Live Streaming Agency in Dhaka",
     template: "%s",
   },
   description: site.description,
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0a0b",
+  themeColor: "#061e28",
   colorScheme: "dark",
 };
 
@@ -62,7 +62,7 @@ const orgSchema = {
       name: site.name,
       legalName: site.legalName,
       url: site.url,
-      logo: `${site.url}/icon.svg`,
+      logo: `${site.url}/brand/renoun-logo-light.webp`,
       image: `${site.url}/opengraph-image`,
       description: site.description,
       telephone: site.phoneIntl,
@@ -78,12 +78,12 @@ const orgSchema = {
       sameAs: sameAs(),
       subOrganization: {
         "@type": "Organization",
-        name: "Belful Wedding",
+        name: "Renoun Studio Weddings",
         url: `${site.url}/wedding`,
       },
       hasOfferCatalog: {
         "@type": "OfferCatalog",
-        name: "Belful services",
+        name: "Renoun Studio services",
         itemListElement: services.map((s) => ({
           "@type": "Offer",
           itemOffered: { "@type": "Service", name: s.name, url: `${site.url}/services/${s.slug}` },
@@ -105,7 +105,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${sans.variable} ${serif.variable} antialiased`}>
       <body className="min-h-screen">
-        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-gold focus:px-4 focus:py-2 focus:text-ink">
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-coral focus:px-4 focus:py-2 focus:text-ink">
           Skip to content
         </a>
         <JsonLd data={orgSchema} />

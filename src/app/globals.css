@@ -1,17 +1,19 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #0a0a0b;
-  --color-coal: #131315;
-  --color-smoke: #1c1c1f;
-  --color-line: #2a2a2e;
-  --color-paper: #f3efe7;
-  --color-mute: #a3a09a;
-  --color-gold: #e6b450;
-  --color-gold-deep: #b98a2e;
-  --color-ivory: #f8f4ec;
-  --color-rose: #7d2a35;
-  --color-rose-ink: #3b1419;
+  --color-ink: #061e28;
+  --color-coal: #0a2935;
+  --color-smoke: #103846;
+  --color-line: #254b58;
+  --color-paper: #f5fafb;
+  --color-mute: #a7c0c8;
+  --color-coral: #ff6668;
+  --color-coral-deep: #ff3f40;
+  --color-ivory: #f2f8fa;
+  --color-rose: #01455c;
+  --color-rose-ink: #062d3b;
+  --color-brand: #01455c;
+  --color-brand-red: #ff3f40;
 
   --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
@@ -63,12 +65,12 @@ body {
 }
 
 ::selection {
-  background: var(--color-gold);
+  background: var(--color-coral);
   color: var(--color-ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-gold);
+  outline: 2px solid var(--color-coral);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -85,7 +87,7 @@ body {
 }
 
 .text-outline {
-  -webkit-text-stroke: 1px rgba(243, 239, 231, 0.35);
+  -webkit-text-stroke: 1px rgba(245, 250, 251, 0.25);
   color: transparent;
 }
 
@@ -98,5 +100,15 @@ details > summary::-webkit-details-marker { display: none; }
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Full-bleed still: keep the face visible and add contrast behind the copy. */
+.hero-scrim {
+  background: linear-gradient(180deg, rgba(4,18,25,.40) 0%, transparent 22%, rgba(6,30,40,.17) 35%, rgba(6,30,40,.82) 66%, #061e28 100%);
+}
+@media (min-width: 1024px) {
+  .hero-scrim {
+    background: linear-gradient(90deg, rgba(4,18,25,.08) 0%, rgba(4,18,25,.06) 40%, rgba(6,30,40,.66) 61%, rgba(6,30,40,.95) 100%), linear-gradient(180deg, rgba(4,18,25,.46), transparent 18%, transparent 78%, rgba(6,30,40,.65));
   }
 }

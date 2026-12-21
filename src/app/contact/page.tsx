@@ -6,8 +6,8 @@ import { site, telLink, whatsappLink } from "@/content/site";
 import { Mail, Phone, Pin, WhatsApp } from "@/components/icons";
 
 export const metadata: Metadata = {
-  title: "Contact Belful | Get a Video Production Quote in Dhaka",
-  description: `Get a quote from Belful for video production, TVC, live streaming, event coverage, product photography or wedding films. Call or WhatsApp ${site.phone}.`,
+  title: "Contact Renoun Studio | Get a Video Production Quote in Dhaka",
+  description: `Get a quote from Renoun Studio for video production, TVC, live streaming, event coverage, product photography or wedding films. Call or WhatsApp ${site.phone}.`,
   alternates: { canonical: "/contact" },
 };
 
@@ -36,7 +36,7 @@ export default function ContactPage() {
               {items.map((it) => {
                 const inner = (
                   <>
-                    <span className="grid size-12 shrink-0 place-items-center rounded-full bg-gold text-ink">{it.icon}</span>
+                    <span className="grid size-12 shrink-0 place-items-center rounded-full bg-coral text-ink">{it.icon}</span>
                     <span>
                       <span className="block text-sm text-paper/50">{it.label}</span>
                       <span className="block text-lg">{it.value}</span>
@@ -49,7 +49,7 @@ export default function ContactPage() {
                       <a
                         href={it.href}
                         {...(it.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                        className="flex items-center gap-4 rounded-2xl border border-white/8 p-5 transition-colors hover:border-gold"
+                        className="flex items-center gap-4 rounded-2xl border border-white/8 p-5 transition-colors hover:border-coral"
                       >
                         {inner}
                       </a>

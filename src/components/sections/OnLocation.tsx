@@ -6,7 +6,10 @@ import cameraPerspective from "../../../public/images/production/camera-perspect
 import fieldInterview from "../../../public/images/production/field-interview.webp";
 import gimbalOnLocation from "../../../public/images/production/gimbal-on-location.webp";
 
+import droneCoverage from "../../../public/images/production/drone-event-coverage.webp";
+
 const photos: { src: StaticImageData; alt: string; caption: string; position?: string }[] = [
+  { src: droneCoverage, alt: "Drone controller displaying an aerial view of an outdoor event", caption: "Aerial event coverage", position: "object-[50%_57%]" },
   { src: locationInterview, alt: "A camera operator filming an interview in the courtyard of a building", caption: "On-location interview", position: "object-[50%_65%]" },
   { src: gimbalOnLocation, alt: "A camera operator following an interview subject with a handheld gimbal on a tree-lined road", caption: "Field production", position: "object-[60%_50%]" },
   { src: cameraPerspective, alt: "Close-up of a camera and gimbal framing an interview subject among green fields", caption: "Behind the lens", position: "object-[55%_50%]" },
@@ -22,17 +25,17 @@ export function OnLocation() {
           <div>
             <SectionHeading eyebrow="Behind the scenes" title="Real stories." accent="Real locations." text="A look at our crew at work, from interviews and documentary shoots to stories filmed out in the field." />
           </div>
-          <ButtonLink href="/about" variant="ghost">Meet Belful</ButtonLink>
+          <ButtonLink href="/about" variant="ghost">Meet Renoun Studio</ButtonLink>
         </div>
         <div className="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-3">
-          {photos.map((photo, i) => (
-            <figure key={photo.caption} className={`group relative overflow-hidden rounded-2xl bg-smoke ${i === 0 ? "col-span-2 aspect-[4/3] lg:col-span-1 lg:row-span-2 lg:aspect-auto" : "aspect-[4/3]"}`}>
+          {photos.map((photo) => (
+            <figure key={photo.caption} className={`group relative overflow-hidden rounded-2xl bg-smoke ${"aspect-[4/3]"}`}>
               <Image
                 src={photo.src}
                 alt={photo.alt}
                 fill
                 placeholder="blur"
-                sizes={i === 0 ? "(min-width: 1280px) 400px, (min-width: 1024px) 33vw, 100vw" : "(min-width: 1280px) 400px, (min-width: 1024px) 33vw, 50vw"}
+                sizes="(min-width: 1280px) 400px, (min-width: 1024px) 33vw, 50vw"
                 className={`object-cover transition-transform duration-700 group-hover:scale-[1.035] ${photo.position ?? "object-center"}`}
               />
               <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />

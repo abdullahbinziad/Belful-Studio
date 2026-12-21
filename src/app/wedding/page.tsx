@@ -40,13 +40,13 @@ export default function WeddingPage() {
               serviceType: "Wedding photography and cinematography",
               description: s.summary,
               url: `${site.url}/wedding`,
-              provider: { "@type": "Organization", name: "Belful Wedding", parentOrganization: { "@id": `${site.url}/#org` } },
+              provider: { "@type": "Organization", name: "Renoun Studio Weddings", parentOrganization: { "@id": `${site.url}/#org` } },
               areaServed: site.areaServed.map((a) => ({ "@type": "Place", name: a })),
             },
             ...films.map((f) => ({
               "@type": "VideoObject",
               name: f.title,
-              description: `${f.title}. Wedding film by Belful Wedding, Bangladesh.`,
+              description: `${f.title}. Wedding film by Renoun Studio Weddings, Bangladesh.`,
               thumbnailUrl: youtubeThumb(f.youtubeId!),
               embedUrl: `https://www.youtube.com/embed/${f.youtubeId}`,
               contentUrl: youtubeUrl(f.youtubeId!),
@@ -61,10 +61,10 @@ export default function WeddingPage() {
 
       <section className="relative overflow-hidden pt-36 pb-20 md:pt-48 md:pb-32">
         <div aria-hidden="true" className="absolute -top-32 left-1/2 size-[50rem] -translate-x-1/2 rounded-full bg-rose/15 blur-[130px] animate-float" />
-        <div aria-hidden="true" className="absolute right-0 bottom-16 size-[26rem] rounded-full bg-gold/25 blur-[110px] animate-float [animation-delay:-5s]" />
+        <div aria-hidden="true" className="absolute right-0 bottom-16 size-[26rem] rounded-full bg-coral/25 blur-[110px] animate-float [animation-delay:-5s]" />
         <Container className="relative text-center">
           <Reveal>
-            <p className="text-xs font-medium uppercase tracking-[0.35em] text-rose">Belful Wedding · Dhaka</p>
+            <p className="text-xs font-medium uppercase tracking-[0.35em] text-rose">Renoun Studio Weddings · Dhaka</p>
           </Reveal>
           <h1 className="mx-auto mt-8 max-w-5xl font-serif text-6xl leading-[0.95] md:text-9xl">
             <SplitWords text="Your story," />{" "}
@@ -74,7 +74,7 @@ export default function WeddingPage() {
             <p className="mx-auto mt-8 max-w-2xl text-lg text-rose-ink/75 md:text-xl">{s.summary}</p>
             <div className="mt-10 flex flex-wrap justify-center gap-3">
               <a
-                href={whatsappLink("Hi Belful Wedding, I'd like to check a date for our wedding.")}
+                href={whatsappLink("Hi Renoun Studio Weddings, I'd like to check a date for our wedding.")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group inline-flex min-h-12 items-center gap-3 rounded-full bg-rose py-2 pr-2 pl-6 font-semibold text-ivory"
@@ -104,13 +104,13 @@ export default function WeddingPage() {
                   <div
                     aria-hidden="true"
                     className="absolute inset-0 transition-transform duration-[1.4s] group-hover:scale-110"
-                    style={{ background: ["#5b2a22", "#4a1c24", "#2f2032", "#3d2b1e"][i] }}
+                    style={{ background: ["#134556", "#542a38", "#173e50", "#234d54"][i] }}
                   >
-                    <div className="absolute top-1/4 left-1/4 size-2/3 rounded-full bg-gold/30 blur-3xl" />
+                    <div className="absolute top-1/4 left-1/4 size-2/3 rounded-full bg-coral/30 blur-3xl" />
                   </div>
                   <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
                   <div className="relative">
-                    <span className="font-mono text-xs text-gold">0{i + 1}</span>
+                    <span className="font-mono text-xs text-coral">0{i + 1}</span>
                     <h3 className="mt-2 font-serif text-4xl italic">{e.name}</h3>
                     <p className="mt-3 text-sm text-ivory/80">{e.text}</p>
                   </div>
@@ -180,7 +180,7 @@ export default function WeddingPage() {
           </h2>
           <p className="mx-auto mt-6 max-w-lg text-rose-ink/70">Peak season dates fill fast. Message us with your dates and venues.</p>
           <a
-            href={whatsappLink("Hi Belful Wedding, I'd like to check a date for our wedding.")}
+            href={whatsappLink("Hi Renoun Studio Weddings, I'd like to check a date for our wedding.")}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-10 inline-flex min-h-12 items-center rounded-full bg-rose px-8 font-semibold text-ivory transition-transform hover:scale-105"

@@ -27,14 +27,14 @@ export function Showreel({ videoId }: { videoId?: string }) {
           <iframe
             className="absolute inset-0 size-full"
             src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`}
-            title="Belful showreel"
+            title="Renoun Studio showreel"
             allow="autoplay; encrypted-media; picture-in-picture"
             allowFullScreen
           />
         ) : (
           <>
             <div aria-hidden="true" className="absolute inset-0">
-              <div className="absolute top-1/4 left-1/5 size-[70%] rounded-full bg-gold/20 blur-[100px] animate-float" />
+              <div className="absolute top-1/4 left-1/5 size-[70%] rounded-full bg-coral/20 blur-[100px] animate-float" />
               <div className="absolute right-0 bottom-0 size-[60%] rounded-full bg-rose/40 blur-[110px] animate-float [animation-delay:-3s]" />
             </div>
             <Viewfinder />

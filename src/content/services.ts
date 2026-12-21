@@ -32,11 +32,11 @@ export const services: Service[] = [
     short: "TVC & OVC",
     concern: "studio",
     keyword: "TVC production company in Bangladesh",
-    metaTitle: "TVC Production Company in Dhaka, Bangladesh | Belful",
+    metaTitle: "TVC Production Company in Dhaka, Bangladesh | Renoun Studio",
     metaDescription:
-      "Belful produces TV commercials and online video commercials in Dhaka: concept, script, shoot, edit and delivery for TV, YouTube and Facebook.",
+      "Renoun Studio produces TV commercials and online video commercials in Dhaka: concept, script, shoot, edit and delivery for TV, YouTube and Facebook.",
     summary:
-      "Belful makes TV commercials (TVC) and online video commercials (OVC) in Dhaka, handling concept, script, casting, shoot, edit and delivery in one team.",
+      "Renoun Studio makes TV commercials (TVC) and online video commercials (OVC) in Dhaka, handling concept, script, casting, shoot, edit and delivery in one team.",
     intro: [
       "A good commercial earns attention in the first two seconds and leaves one clear message behind. We build every TVC and OVC around that single message, then plan the shoot so the budget lands on screen.",
       "We deliver broadcast masters for Bangladeshi TV channels and platform-ready cut-downs for YouTube pre-roll, Facebook, Instagram Reels and TikTok from the same shoot.",
@@ -72,11 +72,11 @@ export const services: Service[] = [
     short: "Corporate video",
     concern: "studio",
     keyword: "corporate video production Dhaka",
-    metaTitle: "Corporate & Promotional Video Production in Dhaka | Belful",
+    metaTitle: "Corporate & Promotional Video Production in Dhaka | Renoun Studio",
     metaDescription:
-      "Corporate films, company profiles, product explainers and promotional videos produced in Dhaka by Belful.",
+      "Corporate films, company profiles, product explainers and promotional videos produced in Dhaka by Renoun Studio.",
     summary:
-      "Belful produces corporate films, company profile videos, explainers and promotional content for businesses in Dhaka and across Bangladesh.",
+      "Renoun Studio produces corporate films, company profile videos, explainers and promotional content for businesses in Dhaka and across Bangladesh.",
     intro: [
       "Company profiles, factory walkthroughs, CSR stories, product explainers and recruitment films: we turn what your business does into a video people actually finish watching.",
       "Interviews are lit and recorded properly, b-roll is planned in advance, and the edit is built for where the video will live, whether that is a website, a pitch deck or a trade fair screen.",
@@ -107,11 +107,11 @@ export const services: Service[] = [
     short: "Live streaming",
     concern: "studio",
     keyword: "live streaming service in Dhaka",
-    metaTitle: "Live Streaming Service in Dhaka | Multi-Camera Event Streaming | Belful",
+    metaTitle: "Live Streaming Service in Dhaka | Multi-Camera Event Streaming | Renoun Studio",
     metaDescription:
       "Multi-camera live streaming for conferences, launches, concerts and weddings in Dhaka. Stream to Facebook, YouTube and Zoom with graphics and backup internet.",
     summary:
-      "Belful provides multi-camera live streaming in Dhaka to Facebook, YouTube, Zoom and custom platforms, with live graphics, audio mixing and bonded backup internet.",
+      "Renoun Studio provides multi-camera live streaming in Dhaka to Facebook, YouTube, Zoom and custom platforms, with live graphics, audio mixing and bonded backup internet.",
     intro: [
       "A live stream has no second take. We plan the camera positions, audio feed and internet path before the day, run a full rehearsal, and keep a backup connection ready so the stream stays up.",
       "Your audience sees switched multi-camera coverage with lower-thirds, sponsor slides and clean audio, and you get the full recording after the event.",
@@ -143,11 +143,11 @@ export const services: Service[] = [
     short: "Event coverage",
     concern: "studio",
     keyword: "event coverage Dhaka",
-    metaTitle: "Event & Program Video Coverage in Dhaka | Belful",
+    metaTitle: "Event & Program Video Coverage in Dhaka | Renoun Studio",
     metaDescription:
       "Photo and video coverage for corporate events, seminars, launches, award nights and cultural programs in Dhaka, with same-day highlight reels.",
     summary:
-      "Belful covers corporate events, seminars, award nights and cultural programs in Dhaka with photo and video teams, including same-day highlight reels for social media.",
+      "Renoun Studio covers corporate events, seminars, award nights and cultural programs in Dhaka with photo and video teams, including same-day highlight reels for social media.",
     intro: [
       "We cover the moments that matter on the day, from stage speeches to candid networking, and hand over a highlight reel your team can post while the event is still trending.",
       "Coverage scales from a single photographer to a full crew with drone, gimbal and multi-camera stage recording.",
@@ -174,11 +174,11 @@ export const services: Service[] = [
     short: "Product photography",
     concern: "studio",
     keyword: "product photography Dhaka",
-    metaTitle: "Product Photography in Dhaka for E-commerce & Brands | Belful",
+    metaTitle: "Product Photography in Dhaka for E-commerce & Brands | Renoun Studio",
     metaDescription:
       "Studio product photography in Dhaka for e-commerce, catalogues, food and lifestyle brands. White background, creative and model shoots.",
     summary:
-      "Belful shoots product photography in Dhaka for e-commerce listings, catalogues and social media, from clean white-background packshots to styled lifestyle images.",
+      "Renoun Studio shoots product photography in Dhaka for e-commerce listings, catalogues and social media, from clean white-background packshots to styled lifestyle images.",
     intro: [
       "Good product photos sell before the customer reads a word. We shoot clean, consistent packshots for marketplaces and styled creative images for your social feed.",
       "Every image is colour-corrected and retouched, and delivered in the sizes Daraz, Shopify, Facebook Shop and your own website need.",
@@ -206,11 +206,11 @@ export const services: Service[] = [
     short: "Reels & social",
     concern: "studio",
     keyword: "social media video production Bangladesh",
-    metaTitle: "Social Media Video & Reels Production in Bangladesh | Belful",
+    metaTitle: "Social Media Video & Reels Production in Bangladesh | Renoun Studio",
     metaDescription:
       "Monthly Reels, TikTok and Facebook video content for brands in Bangladesh: planning, shooting and editing in batches.",
     summary:
-      "Belful produces monthly short-form video for brands in Bangladesh: Reels, TikTok and Facebook content planned, shot in batches and edited for each platform.",
+      "Renoun Studio produces monthly short-form video for brands in Bangladesh: Reels, TikTok and Facebook content planned, shot in batches and edited for each platform.",
     intro: [
       "Short-form video needs volume and consistency. We plan a month of content, shoot it in one or two batch days, and edit each piece for the platform it will run on.",
       "Hooks, captions, trending audio and on-screen text are part of the edit, so your team only has to press publish.",
@@ -237,11 +237,11 @@ export const services: Service[] = [
     short: "Digital marketing",
     concern: "studio",
     keyword: "digital marketing agency Dhaka",
-    metaTitle: "Digital Marketing Agency in Dhaka | Belful",
+    metaTitle: "Digital Marketing Agency in Dhaka | Renoun Studio",
     metaDescription:
-      "Facebook and YouTube ad campaigns, page management and content strategy from Belful, a creative and digital marketing agency in Dhaka.",
+      "Facebook and YouTube ad campaigns, page management and content strategy from Renoun Studio, a creative and digital marketing agency in Dhaka.",
     summary:
-      "Belful runs Facebook, Instagram and YouTube ad campaigns and page management for brands in Dhaka, using the video and photo content we produce.",
+      "Renoun Studio runs Facebook, Instagram and YouTube ad campaigns and page management for brands in Dhaka, using the video and photo content we produce.",
     intro: [
       "The best content still needs to reach the right people. We plan campaigns, run paid ads on Meta and YouTube, and report on what each taka brought back.",
       "Because the same team makes the content, creatives can be adjusted quickly when the numbers say so.",
@@ -267,11 +267,11 @@ export const services: Service[] = [
     short: "Wedding films",
     concern: "wedding",
     keyword: "wedding cinematography in Dhaka",
-    metaTitle: "Wedding Photography & Cinematography in Dhaka | Belful Wedding",
+    metaTitle: "Wedding Photography & Cinematography in Dhaka | Renoun Studio Weddings",
     metaDescription:
-      "Belful Wedding films and photographs holud, biye, akdh and boubhat in Dhaka and across Bangladesh. Cinematic trailers, full films and photo albums.",
+      "Renoun Studio Weddings films and photographs holud, biye, akdh and boubhat in Dhaka and across Bangladesh. Cinematic trailers, full films and photo albums.",
     summary:
-      "Belful Wedding photographs and films holud, biye, akdh and boubhat in Dhaka and across Bangladesh, delivering cinematic trailers, full-length films and printed albums.",
+      "Renoun Studio Weddings photographs and films holud, biye, akdh and boubhat in Dhaka and across Bangladesh, delivering cinematic trailers, full-length films and printed albums.",
     intro: [
       "Your wedding happens once. We plan the day with you, quietly capture the real moments, and turn them into a film your family will watch for decades.",
       "Each event can be covered on its own or as a full wedding package, with drone, live streaming for relatives abroad, and premium printed albums.",

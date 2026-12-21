@@ -15,14 +15,14 @@ export function PackageGrid({ items, light = false }: { items: Package[]; light?
             ? "bg-rose text-ivory"
             : "bg-white/70 text-rose-ink border border-rose/15"
           : featured
-            ? "bg-gold text-ink"
+            ? "bg-coral text-ink"
             : "bg-smoke text-paper border border-white/8";
         const sub = light ? (featured ? "text-ivory/75" : "text-rose-ink/65") : featured ? "text-ink/70" : "text-paper/60";
         return (
           <StaggerItem key={p.name} className="h-full">
             <div className={`relative flex h-full flex-col rounded-3xl p-7 transition-transform duration-500 hover:-translate-y-1.5 md:p-8 ${card}`}>
               {featured && (
-                <span className={`absolute top-6 right-6 rounded-full px-3 py-1 text-xs font-semibold ${light ? "bg-ivory text-rose" : "bg-ink text-gold"}`}>
+                <span className={`absolute top-6 right-6 rounded-full px-3 py-1 text-xs font-semibold ${light ? "bg-ivory text-rose" : "bg-ink text-coral"}`}>
                   Most popular
                 </span>
               )}
@@ -39,7 +39,7 @@ export function PackageGrid({ items, light = false }: { items: Package[]; light?
                 ))}
               </ul>
               <a
-                href={whatsappLink(`Hi Belful, I'm interested in the ${p.name} package.`)}
+                href={whatsappLink(`Hi Renoun Studio, I'm interested in the ${p.name} package.`)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`mt-auto flex min-h-12 items-center justify-center rounded-full font-semibold transition-opacity hover:opacity-85 ${
@@ -80,11 +80,11 @@ export function Faq({ items, light = false }: { items: { q: string; a: string }[
 export function Cta({ title = "Have a project in mind?", accent = "Let's roll." }: { title?: string; accent?: string }) {
   return (
     <section className="relative overflow-hidden py-28 md:py-40">
-      <div aria-hidden="true" className="absolute top-1/2 left-1/2 size-[28rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold/15 blur-[120px] md:size-[34rem] animate-float" />
+      <div aria-hidden="true" className="absolute top-1/2 left-1/2 size-[28rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-coral/15 blur-[120px] md:size-[34rem] animate-float" />
       <Container className="relative text-center">
         <h2 className="mx-auto max-w-5xl text-5xl leading-[0.95] font-medium tracking-tight md:text-8xl">
           <SplitWords text={title} />{" "}
-          <SplitWords text={accent} className="font-serif italic text-gold" delay={0.2} />
+          <SplitWords text={accent} className="font-serif italic text-coral" delay={0.2} />
         </h2>
         <Reveal delay={0.3}>
           <p className="mx-auto mt-8 max-w-xl text-lg text-paper/65">

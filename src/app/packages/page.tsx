@@ -4,9 +4,9 @@ import { Cta, PackageGrid } from "@/components/sections/Blocks";
 import { packages } from "@/content/packages";
 
 export const metadata: Metadata = {
-  title: "Packages & Pricing | Video Production & Wedding Packages in Dhaka | Belful",
+  title: "Packages & Pricing | Video Production & Wedding Packages in Dhaka | Renoun Studio",
   description:
-    "Belful packages for Reels, brand films, TVC production, live streaming and wedding photography and cinematography in Dhaka. Ask for a tailored quote.",
+    "Renoun Studio packages for Reels, brand films, TVC production, live streaming and wedding photography and cinematography in Dhaka. Ask for a tailored quote.",
   alternates: { canonical: "/packages" },
 };
 
@@ -27,7 +27,7 @@ export default function PackagesPage() {
       </section>
       <section className="mt-16 bg-ivory py-20 text-rose-ink md:py-28">
         <Container>
-          <h2 className="mb-10 font-serif text-5xl italic md:text-6xl">Belful Wedding</h2>
+          <h2 className="mb-10 font-serif text-5xl italic md:text-6xl">Renoun Studio Weddings</h2>
           <PackageGrid items={packages.filter((p) => p.concern === "wedding")} light />
         </Container>
       </section>

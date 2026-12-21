@@ -1,16 +1,16 @@
-/** Text wordmark with a small jasmine (beli phul) mark. Swap for the real logo file when ready. */
-export function Logo({ className = "" }: { className?: string }) {
+import Image from "next/image";
+import { site } from "@/content/site";
+import lightLogo from "../../public/brand/renoun-horizontal-light.webp";
+import darkLogo from "../../public/brand/renoun-horizontal-dark.webp";
+
+/** Original artwork, with transparent light and reversed dark lockups. */
+export function Logo({ className = "", variant = "dark" }: { className?: string; variant?: "light" | "dark" }) {
   return (
-    <span className={`inline-flex items-center gap-2.5 ${className}`}>
-      <svg viewBox="0 0 32 32" className="size-7 text-gold" aria-hidden="true">
-        {[0, 72, 144, 216, 288].map((r) => (
-          <ellipse key={r} cx="16" cy="8.5" rx="4.2" ry="7" fill="currentColor" opacity="0.92" transform={`rotate(${r} 16 16)`} />
-        ))}
-        <circle cx="16" cy="16" r="3" fill="#0a0a0b" />
-      </svg>
-      <span className="text-xl font-semibold tracking-tight">
-        Belful<span className="text-gold">.</span>
-      </span>
-    </span>
+    <Image
+      src={variant === "light" ? lightLogo : darkLogo}
+      alt={site.name}
+      className={`h-10 w-auto shrink-0 object-contain md:h-12 ${className}`}
+      sizes="180px"
+    />
   );
 }

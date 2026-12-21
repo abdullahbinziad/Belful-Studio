@@ -8,9 +8,9 @@ import { Reveal, Stagger, StaggerItem } from "@/components/motion";
 import { Cta } from "@/components/sections/Blocks";
 
 export const metadata: Metadata = {
-  title: "About Belful | Creative Production Agency in Dhaka",
+  title: "About Renoun Studio | Creative Production Agency in Dhaka",
   description:
-    "Belful is a Dhaka-based creative agency with two concerns: Belful Studio & Marketing for brands, and Belful Wedding for couples.",
+    "Renoun Studio is a Dhaka-based creative agency with two concerns: Renoun Studio for brands, and Renoun Studio Weddings for couples.",
   alternates: { canonical: "/about" },
 };
 
@@ -25,18 +25,18 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        eyebrow="About Belful"
+        eyebrow="About Renoun Studio"
         title="A Dhaka studio for"
         accent="moving pictures."
-        text="Belful is a creative production agency based in Dhaka, Bangladesh. We make commercials, brand films, live streams, event coverage, product photography and wedding films."
+        text="Renoun Studio is a creative production agency based in Dhaka, Bangladesh. We make commercials, brand films, live streams, event coverage, product photography and wedding films."
       />
 
       <section className="py-16 md:py-24">
         <Container className="grid gap-12 md:grid-cols-2">
           <Reveal>
             <div className="rounded-3xl border border-white/8 bg-smoke p-8 md:p-10">
-              <p className="text-xs uppercase tracking-[0.25em] text-gold">For brands</p>
-              <h2 className="mt-4 text-3xl font-medium md:text-4xl">Belful Studio &amp; Marketing</h2>
+              <p className="text-xs uppercase tracking-[0.25em] text-coral">For brands</p>
+              <h2 className="mt-4 text-3xl font-medium md:text-4xl">Renoun Studio</h2>
               <p className="mt-4 text-paper/65">
                 TVC and OVC production, corporate and promotional films, live streaming, event and program coverage,
                 product photography, social content and digital marketing.
@@ -46,7 +46,7 @@ export default function AboutPage() {
           <Reveal delay={0.1}>
             <div className="rounded-3xl bg-ivory p-8 text-rose-ink md:p-10">
               <p className="text-xs uppercase tracking-[0.25em] text-rose">For couples</p>
-              <h2 className="mt-4 font-serif text-4xl italic md:text-5xl">Belful Wedding</h2>
+              <h2 className="mt-4 font-serif text-4xl italic md:text-5xl">Renoun Studio Weddings</h2>
               <p className="mt-4 text-rose-ink/70">
                 Wedding photography and cinematography for holud, biye, akdh and boubhat, with drone, live streaming and
                 premium albums.
@@ -62,7 +62,7 @@ export default function AboutPage() {
             <figure className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-smoke">
               <Image
                 src={crewPhoto}
-                alt="Belful camera operator setting up a cinema camera on a tripod at an outdoor event in Bangladesh"
+                alt="Renoun Studio camera operator setting up a cinema camera on a tripod at an outdoor event in Bangladesh"
                 fill
                 placeholder="blur"
                 sizes="(min-width: 768px) 50vw, 100vw"
@@ -78,7 +78,7 @@ export default function AboutPage() {
               eyebrow="Behind the scenes"
               title="The crew behind"
               accent="the camera."
-              text="Every Belful shoot is run by people who plan the frames before the day: camera positions, lighting, audio and backups. On location, that means setups go up fast and the important moments are never missed."
+              text="Every Renoun Studio shoot is run by people who plan the frames before the day: camera positions, lighting, audio and backups. On location, that means setups go up fast and the important moments are never missed."
             />
             <Reveal delay={0.2}>
               <ul className="mt-8 grid grid-cols-2 gap-3 text-sm text-paper/75">
@@ -94,7 +94,7 @@ export default function AboutPage() {
       <section aria-labelledby="off-set-heading" className="py-16 md:py-24">
         <Container>
           <h2 id="off-set-heading" className="mb-8 text-4xl font-medium tracking-tight md:mb-12 md:text-6xl">
-            Away from <span className="font-serif font-normal text-gold italic">the camera.</span>
+            Away from <span className="font-serif font-normal text-coral italic">the camera.</span>
           </h2>
           <div className="grid gap-5 md:grid-cols-2">
             <figure className="group">
@@ -105,7 +105,7 @@ export default function AboutPage() {
             </figure>
             <figure className="group">
               <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-smoke">
-                <Image src={summitPortrait} alt="A Belful team member at the Bangladesh AI Business Summit 2026" fill placeholder="blur" sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw" className="object-cover object-[50%_45%] transition-transform duration-700 group-hover:scale-[1.025]" />
+                <Image src={summitPortrait} alt="A Renoun Studio team member at the Bangladesh AI Business Summit 2026" fill placeholder="blur" sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw" className="object-cover object-[50%_45%] transition-transform duration-700 group-hover:scale-[1.025]" />
               </div>
               <figcaption className="mt-3 text-sm text-paper/65">Bangladesh AI Business Summit 2026</figcaption>
             </figure>
@@ -119,7 +119,7 @@ export default function AboutPage() {
           <Stagger className="mt-14 grid gap-5 md:grid-cols-2">
             {values.map((v, i) => (
               <StaggerItem key={v.title} className="border-t border-white/10 pt-8">
-                <span className="font-serif text-4xl italic text-gold">0{i + 1}</span>
+                <span className="font-serif text-4xl italic text-coral">0{i + 1}</span>
                 <h3 className="mt-4 text-2xl font-medium">{v.title}</h3>
                 <p className="mt-3 max-w-md text-paper/60">{v.text}</p>
               </StaggerItem>

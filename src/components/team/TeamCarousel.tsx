@@ -69,13 +69,13 @@ export function TeamCarousel({ members }: { members: TeamMember[] }) {
       {members.length > 1 && !(edges.start && edges.end) && (
         <div className="mt-4 flex items-center gap-6 md:mt-6">
           <div className="h-0.5 flex-1 overflow-hidden rounded-full bg-white/10" aria-hidden="true">
-            <motion.div className="h-full w-full origin-left bg-gold/80" style={{ scaleX: 0.16 + progress * 0.84 }} />
+            <motion.div className="h-full w-full origin-left bg-coral/80" style={{ scaleX: 0.16 + progress * 0.84 }} />
           </div>
           <div className="flex shrink-0 gap-2">
-            <button type="button" aria-label="Previous team member" onClick={() => move(-1)} disabled={edges.start} className="grid size-12 place-items-center rounded-full border border-white/20 text-paper transition-colors hover:border-gold hover:text-gold disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:border-white/20 disabled:hover:text-paper">
+            <button type="button" aria-label="Previous team member" onClick={() => move(-1)} disabled={edges.start} className="grid size-12 place-items-center rounded-full border border-white/20 text-paper transition-colors hover:border-coral hover:text-coral disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:border-white/20 disabled:hover:text-paper">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="size-5" aria-hidden="true"><path d="M19 12H5m7 7-7-7 7-7" /></svg>
             </button>
-            <button type="button" aria-label="Next team member" onClick={() => move(1)} disabled={edges.end} className="grid size-12 place-items-center rounded-full border border-white/20 text-paper transition-colors hover:border-gold hover:text-gold disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:border-white/20 disabled:hover:text-paper">
+            <button type="button" aria-label="Next team member" onClick={() => move(1)} disabled={edges.end} className="grid size-12 place-items-center rounded-full border border-white/20 text-paper transition-colors hover:border-coral hover:text-coral disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:border-white/20 disabled:hover:text-paper">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="size-5" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7" /></svg>
             </button>
           </div>

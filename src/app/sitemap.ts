@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/work", 0.8],
     ["/about", 0.6],
     ["/team", 0.6],
+    ["/clients", 0.7],
     ["/contact", 0.7],
   ];
   return [

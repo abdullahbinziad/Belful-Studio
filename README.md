@@ -1,6 +1,6 @@
-# Belful website
+# Renoun Studio website
 
-Website for **Belful**, a Dhaka creative agency (Belful Studio & Marketing, Belful Wedding).
+Website for **Renoun Studio**, a Dhaka creative agency (Renoun Studio, Renoun Studio Weddings).
 Built with Next.js 16 (App Router), Tailwind CSS 4 and Motion. Every page is prerendered static HTML for speed and SEO.
 
 ## Run locally

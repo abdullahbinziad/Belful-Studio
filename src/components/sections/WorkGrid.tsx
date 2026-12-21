@@ -21,7 +21,7 @@ export function WorkGrid({ limit, filter = true }: { limit?: number; filter?: bo
               aria-pressed={cat === c}
               onClick={() => setCat(c)}
               className={`min-h-11 rounded-full border px-5 text-sm transition-colors ${
-                cat === c ? "border-gold bg-gold text-ink" : "border-white/15 text-paper/75 hover:border-paper"
+                cat === c ? "border-coral bg-coral text-ink" : "border-white/15 text-paper/75 hover:border-paper"
               }`}
             >
               {c}
@@ -53,7 +53,7 @@ function WorkCard({ item }: { item: WorkItem }) {
           <img src={item.cover} alt={item.title} className="absolute inset-0 size-full object-cover transition-transform duration-[1.2s] group-hover:scale-105" loading="lazy" />
         ) : (
           <div aria-hidden="true" className="absolute inset-0 transition-transform duration-[1.2s] group-hover:scale-110">
-            <div className="absolute top-1/3 left-1/4 size-2/3 rounded-full bg-gold/25 blur-3xl" />
+            <div className="absolute top-1/3 left-1/4 size-2/3 rounded-full bg-coral/25 blur-3xl" />
           </div>
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />

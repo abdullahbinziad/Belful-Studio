@@ -1,51 +1,39 @@
 import Image from "next/image";
 import { Container, ButtonLink } from "../ui";
 import { whatsappLink } from "@/content/site";
-import eventPhoto from "../../../public/images/production/event-camera-operator.webp";
+import studioHero from "../../../public/images/production/renoun-studio-hero.webp";
 
 export function Hero() {
   return (
-    <section className="relative isolate overflow-hidden pt-24 pb-12 md:pt-32 md:pb-20 lg:flex lg:min-h-[min(880px,95svh)] lg:items-center">
-      <div aria-hidden="true" className="pointer-events-none absolute -top-48 -left-40 -z-10 size-[42rem] rounded-full bg-gold/8 blur-[130px]" />
-      <Container className="w-full">
-        <div className="grid items-center gap-10 lg:grid-cols-[0.93fr_1.07fr] lg:gap-10 xl:gap-14">
-          <div className="relative py-4 md:py-8">
-            <p className="mb-6 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.19em] text-gold md:mb-9">
-              <span aria-hidden="true" className="h-px w-7 shrink-0 bg-gold" />
-              Creative production studio · Dhaka
-            </p>
-            <h1 className="text-[clamp(3.2rem,8.3vw,6.15rem)] leading-[0.91] font-semibold tracking-[-0.057em] lg:text-[clamp(3.75rem,6.1vw,6rem)]">
-              <span className="block">We make</span>
-              <span className="block font-serif font-normal text-gold italic tracking-[-0.035em]">brands move</span>
-              <span className="block">on screen.</span>
-            </h1>
-            <p className="mt-7 max-w-xl text-base leading-relaxed text-paper/70 md:mt-9 md:text-lg">
-              Belful is a video production agency in Dhaka, creating TVCs, brand films, live streams, event coverage, product photography and wedding films — from idea to final cut.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3 md:mt-10">
-              <ButtonLink href="/contact">Start a project</ButtonLink>
-              <ButtonLink href={whatsappLink()} variant="ghost" external>WhatsApp</ButtonLink>
-            </div>
+    <section className="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-ink pt-[clamp(21rem,53svh,30rem)] pb-16 lg:min-h-[max(42rem,96svh)] lg:items-center lg:pt-28 lg:pb-20">
+      <Image
+        src={studioHero}
+        alt="A Renoun Studio camera operator beside a professional camera in the studio"
+        fill
+        preload
+        placeholder="blur"
+        sizes="100vw"
+        className="object-cover object-[36%_center] lg:object-center"
+      />
+      <div aria-hidden="true" className="hero-scrim absolute inset-0" />
+      <Container className="relative z-10 w-full">
+        <div className="lg:ml-auto lg:w-[46%] xl:w-[44%]">
+          <p className="mb-5 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.19em] text-paper md:mb-8">
+            <span aria-hidden="true" className="h-px w-7 shrink-0 bg-coral" />
+            Creative production studio · Dhaka
+          </p>
+          <h1 className="text-[clamp(3.2rem,9.4vw,5.4rem)] leading-[0.92] font-semibold tracking-[-0.057em] lg:text-[clamp(3.5rem,5.8vw,5.8rem)]">
+            <span className="block">We make</span>
+            <span className="block font-serif font-normal text-coral italic tracking-[-0.035em]">brands move</span>
+            <span className="block">on screen.</span>
+          </h1>
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-paper/80 md:mt-8 md:text-lg">
+            Renoun Studio is a video production agency in Dhaka, creating TVCs, brand films, live streams, event coverage, product photography and wedding films — from idea to final cut.
+          </p>
+          <div className="mt-7 flex flex-wrap gap-3 md:mt-9">
+            <ButtonLink href="/contact">Start a project</ButtonLink>
+            <ButtonLink href={whatsappLink()} variant="ghost" external>WhatsApp</ButtonLink>
           </div>
-
-          <figure className="group relative min-w-0">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[1.5rem] bg-smoke md:rounded-[2rem] lg:aspect-[5/4]">
-              <Image
-                src={eventPhoto}
-                alt="Belful camera operator adjusting a professional camera on a tripod during an outdoor event shoot"
-                fill
-                preload
-                placeholder="blur"
-                sizes="(min-width: 1280px) 640px, (min-width: 1024px) 52vw, 100vw"
-                className="object-cover object-left event-photo-grade transition-transform duration-700 group-hover:scale-[1.025]"
-              />
-              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
-            </div>
-            <figcaption className="absolute inset-x-0 bottom-0 flex items-center gap-3 px-5 py-5 text-sm font-medium text-white md:px-7 md:py-6">
-              <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-gold" />
-              Behind the scenes · Event production
-            </figcaption>
-          </figure>
         </div>
       </Container>
     </section>

@@ -7,9 +7,9 @@ import { Reveal } from "@/components/motion";
 import { work } from "@/content/work";
 
 export const metadata: Metadata = {
-  title: "Our Work | TVC, Corporate, Event & Wedding Films | Belful Dhaka",
+  title: "Our Work | TVC, Corporate, Event & Wedding Films | Renoun Studio Dhaka",
   description:
-    "Portfolio of Belful, a Dhaka video production agency: TVCs, corporate films, live streams, event coverage, product photography and wedding films.",
+    "Portfolio of Renoun Studio, a Dhaka video production agency: TVCs, corporate films, live streams, event coverage, product photography and wedding films.",
   alternates: { canonical: "/work" },
 };
 
@@ -28,7 +28,7 @@ export default function WorkPage() {
           <Container>
             <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
               <h2 className="text-4xl font-medium tracking-tight md:text-5xl">
-                News media <span className="font-serif italic text-gold">productions</span>
+                News media <span className="font-serif italic text-coral">productions</span>
               </h2>
               <p className="max-w-md text-paper/60">
                 Interviews and features produced with Bangladeshi news media.

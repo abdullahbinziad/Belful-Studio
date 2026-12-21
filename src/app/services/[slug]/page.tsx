@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
+import eventPhoto from "../../../../public/images/production/event-coverage-camera.webp";
 import { Container, Eyebrow, JsonLd, ButtonLink } from "@/components/ui";
 import { Reveal, SplitWords, Stagger, StaggerItem } from "@/components/motion";
 import { Breadcrumbs, Cta, Faq, PackageGrid } from "@/components/sections/Blocks";
@@ -69,7 +71,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       />
 
       <section className="relative overflow-hidden pt-32 pb-16 md:pt-44 md:pb-24">
-        <div aria-hidden="true" className="absolute -top-40 right-[-15%] size-[45rem] rounded-full bg-gold/10 blur-[120px] animate-float" />
+        <div aria-hidden="true" className="absolute -top-40 right-[-15%] size-[45rem] rounded-full bg-coral/10 blur-[120px] animate-float" />
         <Container className="relative">
           <Breadcrumbs items={[{ name: "Home", href: "/" }, { name: "Services", href: "/services" }, { name: s.name, href: `/services/${s.slug}` }]} />
           <Reveal className="mt-8"><Eyebrow>{s.keyword}</Eyebrow></Reveal>
@@ -78,7 +80,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
             <p className="mt-8 max-w-3xl text-xl text-paper/75 md:text-2xl">{s.summary}</p>
             <div className="mt-10 flex flex-wrap gap-3">
               <ButtonLink href="/contact">Get a quote</ButtonLink>
-              <ButtonLink href={whatsappLink(`Hi Belful, I'd like a quote for ${s.name}.`)} variant="ghost" external>
+              <ButtonLink href={whatsappLink(`Hi Renoun Studio, I'd like a quote for ${s.name}.`)} variant="ghost" external>
                 WhatsApp
               </ButtonLink>
             </div>
@@ -100,6 +102,12 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
                 ))}
               </div>
             </Reveal>
+            {slug === "event-coverage" && (
+              <figure className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-smoke">
+                <Image src={eventPhoto} alt="Camera screen framing a live stage event" fill placeholder="blur" sizes="(min-width: 768px) 58vw, 100vw" className="object-cover object-[50%_72%]" />
+                <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-5 text-sm font-medium text-white">Capturing moments on the event floor</figcaption>
+              </figure>
+            )}
           </div>
           <Reveal className="md:col-span-5">
             <div className="rounded-3xl border border-white/8 bg-smoke p-8">
@@ -107,7 +115,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
               <ul className="mt-6 space-y-4">
                 {s.deliverables.map((d) => (
                   <li key={d} className="flex gap-3 text-paper/80">
-                    <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-gold text-ink"><Check className="size-3.5" /></span>
+                    <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-coral text-ink"><Check className="size-3.5" /></span>
                     {d}
                   </li>
                 ))}
@@ -119,11 +127,11 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
 
       <section className="py-16 md:py-24">
         <Container>
-          <h2 className="text-4xl font-medium tracking-tight md:text-5xl">Our <span className="font-serif italic text-gold">process</span></h2>
+          <h2 className="text-4xl font-medium tracking-tight md:text-5xl">Our <span className="font-serif italic text-coral">process</span></h2>
           <Stagger className="mt-12 grid gap-4 md:grid-cols-5">
             {productionProcess.map((p, i) => (
               <StaggerItem key={p.step} className="rounded-2xl border border-white/8 p-6">
-                <span className="font-mono text-sm text-gold">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-mono text-sm text-coral">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="mt-6 text-lg font-medium">{p.step}</h3>
                 <p className="mt-2 text-sm text-paper/60">{p.text}</p>
               </StaggerItem>
@@ -134,7 +142,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
 
       <section className="py-16 md:py-24">
         <Container>
-          <h2 className="mb-12 text-4xl font-medium tracking-tight md:text-5xl">Related <span className="font-serif italic text-gold">work</span></h2>
+          <h2 className="mb-12 text-4xl font-medium tracking-tight md:text-5xl">Related <span className="font-serif italic text-coral">work</span></h2>
           <WorkGrid limit={3} filter={false} />
         </Container>
       </section>
@@ -149,7 +157,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       <section className="py-16 md:py-24">
         <Container className="grid gap-12 md:grid-cols-12">
           <h2 className="text-4xl font-medium tracking-tight md:col-span-5 md:text-5xl">
-            {s.short} <span className="font-serif italic text-gold">FAQ</span>
+            {s.short} <span className="font-serif italic text-coral">FAQ</span>
           </h2>
           <div className="md:col-span-7"><Faq items={s.faqs} /></div>
         </Container>
@@ -160,7 +168,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
           <h2 className="text-sm uppercase tracking-[0.2em] text-paper/45">Other services</h2>
           <div className="mt-6 grid gap-4 md:grid-cols-3">
             {related.map((r) => (
-              <Link key={r.slug} href={`/services/${r.slug}`} className="rounded-2xl border border-white/8 p-6 transition-colors hover:border-gold">
+              <Link key={r.slug} href={`/services/${r.slug}`} className="rounded-2xl border border-white/8 p-6 transition-colors hover:border-coral">
                 <h3 className="text-xl font-medium">{r.name}</h3>
                 <p className="mt-2 text-sm text-paper/55">{r.tagline}</p>
               </Link>

@@ -14,7 +14,7 @@ export type TeamMember = {
 export const teamMembers: TeamMember[] = [];
 
 // Clearly-labelled layout previews shown until the actual team roster is supplied.
-// The supplied Belful portrait is reused without assigning an unconfirmed job title.
+// The supplied Renoun Studio portrait is reused without assigning an unconfirmed job title.
 const previewMembers: TeamMember[] = [
   {
     id: "profile-preview",

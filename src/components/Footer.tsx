@@ -14,11 +14,11 @@ export function Footer() {
             <Logo />
             <p className="mt-5 max-w-sm text-paper/60">{site.description}</p>
             <div className="mt-6 flex flex-col gap-1 text-paper/80">
-              <a href={telLink()} className="hover:text-gold">{site.phone}</a>
-              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="hover:text-gold">
+              <a href={telLink()} className="hover:text-coral">{site.phone}</a>
+              <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="hover:text-coral">
                 WhatsApp us
               </a>
-              {site.email && <a href={`mailto:${site.email}`} className="hover:text-gold">{site.email}</a>}
+              {site.email && <a href={`mailto:${site.email}`} className="hover:text-coral">{site.email}</a>}
               <span className="text-paper/50">{site.city}, {site.country}</span>
             </div>
           </div>
@@ -35,7 +35,7 @@ export function Footer() {
           </div>
 
           <div className="md:col-span-2">
-            <h2 className="text-sm uppercase tracking-[0.2em] text-paper/40">Belful</h2>
+            <h2 className="text-sm uppercase tracking-[0.2em] text-paper/40">{site.name}</h2>
             <ul className="mt-5 space-y-2.5">
               {concerns.map((c) => (
                 <li key={c.slug}><Link href={c.href} className="text-paper/75 hover:text-paper">{c.short}</Link></li>
@@ -44,6 +44,7 @@ export function Footer() {
               <li><Link href="/packages" className="text-paper/75 hover:text-paper">Packages</Link></li>
               <li><Link href="/about" className="text-paper/75 hover:text-paper">About</Link></li>
               <li><Link href="/team" className="text-paper/75 hover:text-paper">Team</Link></li>
+              <li><Link href="/clients" className="text-paper/75 hover:text-paper">Clients</Link></li>
               <li><Link href="/contact" className="text-paper/75 hover:text-paper">Contact</Link></li>
             </ul>
           </div>
@@ -66,9 +67,9 @@ export function Footer() {
 
         <p
           aria-hidden="true"
-          className="pointer-events-none mt-20 select-none text-center text-[22vw] leading-[0.8] font-semibold tracking-tighter text-outline md:text-[18vw]"
+          className="pointer-events-none mt-20 select-none whitespace-nowrap text-center text-[clamp(2.4rem,11.8vw,8.8rem)] leading-[0.94] font-semibold tracking-tighter text-outline"
         >
-          Belful
+          {site.name}
         </p>
 
         <div className="mt-8 flex flex-col justify-between gap-3 border-t border-white/8 pt-6 text-sm text-paper/45 md:flex-row">

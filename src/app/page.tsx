@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Clients } from "@/components/sections/Clients";
 import { Hero } from "@/components/sections/Hero";
 import { OnLocation } from "@/components/sections/OnLocation";
 import { Marquee } from "@/components/sections/Marquee";
@@ -14,8 +15,8 @@ import { productionProcess, studioServices } from "@/content/services";
 
 const homeFaqs = [
   {
-    q: "What does Belful do?",
-    a: "Belful is a creative production agency in Dhaka, Bangladesh. We produce TVCs and online commercials, corporate and promotional videos, multi-camera live streams, event coverage, product photography, social media content and, through Belful Wedding, wedding photography and cinematography.",
+    q: "What does Renoun Studio do?",
+    a: "Renoun Studio is a creative production agency in Dhaka, Bangladesh. We produce TVCs and online commercials, corporate and promotional videos, multi-camera live streams, event coverage, product photography, social media content and, through Renoun Studio Weddings, wedding photography and cinematography.",
   },
   {
     q: "Do you work outside Dhaka?",
@@ -43,12 +44,13 @@ export default function Home() {
       />
       <Hero />
       <Marquee items={["TVC & OVC", "Brand films", "Live streaming", "Event coverage", "Product photography", "Wedding films", "Reels & social"]} />
+      <Clients />
       <OnLocation />
 
       {/* Concerns */}
       <section className="py-20 md:py-32">
         <Container>
-          <SectionHeading eyebrow="One studio, two houses" title="Pick your" accent="Belful." />
+          <SectionHeading eyebrow="One studio, two houses" title="Made for" accent="your story." />
           <Stagger className="mt-14 grid gap-5 md:grid-cols-2">
             {concerns.map((c, i) => (
               <StaggerItem key={c.slug}>
@@ -58,14 +60,14 @@ export default function Home() {
                     i === 0 ? "bg-smoke" : "bg-ivory text-rose-ink"
                   }`}
                 >
-                  <div aria-hidden="true" className={`absolute -right-20 -bottom-20 size-96 rounded-full blur-3xl transition-transform duration-[1.2s] group-hover:scale-125 ${i === 0 ? "bg-gold/25" : "bg-rose/25"}`} />
-                  <span className={`relative text-xs uppercase tracking-[0.25em] ${i === 0 ? "text-gold" : "text-rose"}`}>
+                  <div aria-hidden="true" className={`absolute -right-20 -bottom-20 size-96 rounded-full blur-3xl transition-transform duration-[1.2s] group-hover:scale-125 ${i === 0 ? "bg-coral/25" : "bg-rose/25"}`} />
+                  <span className={`relative text-xs uppercase tracking-[0.25em] ${i === 0 ? "text-coral" : "text-rose"}`}>
                     {i === 0 ? "Brands & businesses" : "Couples & families"}
                   </span>
                   <div className="relative">
                     <h3 className={`text-4xl leading-none tracking-tight md:text-6xl ${i === 1 ? "font-serif italic" : "font-medium"}`}>{c.name}</h3>
                     <p className={`mt-4 max-w-md ${i === 0 ? "text-paper/65" : "text-rose-ink/70"}`}>{c.line}</p>
-                    <span className={`mt-8 inline-flex items-center gap-2 font-semibold ${i === 0 ? "text-gold" : "text-rose"}`}>
+                    <span className={`mt-8 inline-flex items-center gap-2 font-semibold ${i === 0 ? "text-coral" : "text-rose"}`}>
                       Explore <ArrowUpRight className="size-4 transition-transform duration-500 group-hover:rotate-45" />
                     </span>
                   </div>
@@ -110,7 +112,7 @@ export default function Home() {
           <Stagger className="mt-14 grid gap-px overflow-hidden rounded-3xl border border-white/8 bg-white/8 md:grid-cols-5">
             {productionProcess.map((p, i) => (
               <StaggerItem key={p.step} className="bg-ink p-7 md:min-h-72">
-                <span className="font-serif text-5xl italic text-gold">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-serif text-5xl italic text-coral">{String(i + 1).padStart(2, "0")}</span>
                 <h3 className="mt-8 text-xl font-medium">{p.step}</h3>
                 <p className="mt-3 text-sm text-paper/60">{p.text}</p>
               </StaggerItem>
