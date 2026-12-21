@@ -1,8 +1,9 @@
+import { content } from "@/cms/store";
 import type { MetadataRoute } from "next";
 import { site } from "@/content/site";
-import { services } from "@/content/services";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const { services } = await content();
   const now = new Date();
   const pages: [string, number][] = [
     ["", 1],

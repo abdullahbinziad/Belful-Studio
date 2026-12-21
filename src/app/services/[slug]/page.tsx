@@ -1,3 +1,4 @@
+import { content } from "@/cms/store";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -7,20 +8,15 @@ import { Container, Eyebrow, JsonLd, ButtonLink } from "@/components/ui";
 import { Reveal, SplitWords, Stagger, StaggerItem } from "@/components/motion";
 import { Breadcrumbs, Cta, Faq, PackageGrid } from "@/components/sections/Blocks";
 import { WorkGrid } from "@/components/sections/WorkGrid";
-import { getService, productionProcess, services } from "@/content/services";
-import { packages } from "@/content/packages";
+import { productionProcess } from "@/content/services";
 import { site, whatsappLink } from "@/content/site";
 import { Check } from "@/components/icons";
 
-export const dynamicParams = false;
-
-export function generateStaticParams() {
-  return services.filter((s) => s.concern === "studio").map((s) => ({ slug: s.slug }));
-}
 
 export async function generateMetadata({ params }: PageProps<"/services/[slug]">): Promise<Metadata> {
+  const { services } = await content();
   const { slug } = await params;
-  const s = getService(slug);
+  const s = services.find(x=>x.slug===slug);
   if (!s) return {};
   return {
     title: s.metaTitle,
@@ -31,8 +27,9 @@ export async function generateMetadata({ params }: PageProps<"/services/[slug]">
 }
 
 export default async function ServicePage({ params }: PageProps<"/services/[slug]">) {
+  const { services,packages,work } = await content();
   const { slug } = await params;
-  const s = getService(slug);
+  const s = services.find(x=>x.slug===slug);
   if (!s || s.concern !== "studio") notFound();
 
   const related = services.filter((x) => x.concern === "studio" && x.slug !== s.slug).slice(0, 3);
@@ -143,7 +140,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       <section className="py-16 md:py-24">
         <Container>
           <h2 className="mb-12 text-4xl font-medium tracking-tight md:text-5xl">Related <span className="font-serif italic text-coral">work</span></h2>
-          <WorkGrid limit={3} filter={false} />
+          <WorkGrid work={work} limit={3} filter={false} />
         </Container>
       </section>
 

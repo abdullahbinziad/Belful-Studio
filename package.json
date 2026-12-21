@@ -12,8 +12,10 @@
     "lenis": "^1.3.32",
     "motion": "^15.0.3",
     "next": "16.5.3",
+    "postgres": "^3.4.11",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",

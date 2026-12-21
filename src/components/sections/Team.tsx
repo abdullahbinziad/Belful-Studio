@@ -1,4 +1,4 @@
-import { displayTeamMembers, isTeamPreview } from "@/content/team";
+import { content } from "@/cms/store";
 import { Container, SectionHeading, ButtonLink } from "../ui";
 import { TeamCarousel } from "../team/TeamCarousel";
 import { TeamCard } from "../team/TeamCard";
@@ -6,7 +6,10 @@ import { Reveal } from "../motion";
 
 import { CrewPhoto } from "../team/CrewPhoto";
 
-export function Team() {
+export async function Team() {
+  const { team:displayTeamMembers } = await content();
+  const isTeamPreview = !displayTeamMembers.length;
+  if(isTeamPreview)return null;
   return (
     <section aria-label="Our team" className="relative isolate overflow-hidden border-y border-white/5 bg-coal/35 py-20 md:py-28">
       <div aria-hidden="true" className="pointer-events-none absolute -right-32 -top-52 -z-10 size-[38rem] rounded-full bg-coral/5 blur-[110px]" />

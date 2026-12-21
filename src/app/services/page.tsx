@@ -1,8 +1,8 @@
+import { content } from "@/cms/store";
 import type { Metadata } from "next";
 import { PageHero, Container } from "@/components/ui";
 import { ServiceList } from "@/components/sections/ServiceList";
 import { Cta } from "@/components/sections/Blocks";
-import { studioServices } from "@/content/services";
 
 export const metadata: Metadata = {
   title: "Video Production Services in Dhaka | TVC, Live Streaming, Events | Renoun Studio",
@@ -11,7 +11,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/services" },
 };
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const { services } = await content();
+  const studioServices = services.filter(s=>s.concern==="studio");
   return (
     <>
       <PageHero

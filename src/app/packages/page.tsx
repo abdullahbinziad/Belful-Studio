@@ -1,7 +1,7 @@
+import { content } from "@/cms/store";
 import type { Metadata } from "next";
 import { Container, PageHero } from "@/components/ui";
 import { Cta, PackageGrid } from "@/components/sections/Blocks";
-import { packages } from "@/content/packages";
 
 export const metadata: Metadata = {
   title: "Packages & Pricing | Video Production & Wedding Packages in Dhaka | Renoun Studio",
@@ -10,7 +10,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/packages" },
 };
 
-export default function PackagesPage() {
+export default async function PackagesPage() {
+  const { packages } = await content();
   return (
     <>
       <PageHero

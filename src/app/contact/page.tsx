@@ -1,3 +1,4 @@
+import { content } from "@/cms/store";
 import type { Metadata } from "next";
 import { Container, PageHero } from "@/components/ui";
 import { Reveal } from "@/components/motion";
@@ -11,7 +12,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/contact" },
 };
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const { services } = await content();
   const items = [
     { icon: <Phone />, label: "Call", value: site.phone, href: telLink() },
     { icon: <WhatsApp />, label: "WhatsApp", value: site.phone, href: whatsappLink() },
@@ -30,7 +32,7 @@ export default function ContactPage() {
       <section className="pb-24 md:pb-32">
         <Container className="grid gap-12 md:grid-cols-12">
           <Reveal className="md:col-span-7">
-            <ContactForm />
+            <ContactForm services={services} />
           </Reveal>
           <Reveal delay={0.1} className="md:col-span-5">
             <ul className="space-y-3">

@@ -1,3 +1,4 @@
+import { content } from "@/cms/store";
 import Link from "next/link";
 import { Clients } from "@/components/sections/Clients";
 import { Hero } from "@/components/sections/Hero";
@@ -11,7 +12,7 @@ import { Container, SectionHeading, ButtonLink, JsonLd } from "@/components/ui";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion";
 import { ArrowUpRight } from "@/components/icons";
 import { concerns, site } from "@/content/site";
-import { productionProcess, studioServices } from "@/content/services";
+import { productionProcess } from "@/content/services";
 
 const homeFaqs = [
   {
@@ -32,7 +33,9 @@ const homeFaqs = [
   },
 ];
 
-export default function Home() {
+export default async function Home() {
+  const { services,work } = await content();
+  const studioServices = services.filter(s=>s.concern==="studio");
   return (
     <>
       <JsonLd
@@ -101,7 +104,7 @@ export default function Home() {
             <SectionHeading eyebrow="Selected work" title="Frames we're" accent="proud of." />
             <Reveal><ButtonLink href="/work" variant="ghost">See all work</ButtonLink></Reveal>
           </div>
-          <WorkGrid limit={6} filter={false} />
+          <WorkGrid work={work} limit={6} filter={false} />
         </Container>
       </section>
 

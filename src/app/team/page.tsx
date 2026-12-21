@@ -1,9 +1,9 @@
+import { content } from "@/cms/store";
 import type { Metadata } from "next";
 import { Container, PageHero } from "@/components/ui";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion";
 import { Cta } from "@/components/sections/Blocks";
 import { TeamCard } from "@/components/team/TeamCard";
-import { displayTeamMembers, isTeamPreview } from "@/content/team";
 
 import { CrewPhoto } from "@/components/team/CrewPhoto";
 
@@ -13,7 +13,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/team" },
 };
 
-export default function TeamPage() {
+export default async function TeamPage() {
+  const { team:displayTeamMembers } = await content();
+  const isTeamPreview = !displayTeamMembers.length;
   return (
     <>
       <PageHero

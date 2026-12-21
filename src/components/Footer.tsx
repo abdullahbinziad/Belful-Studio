@@ -1,9 +1,11 @@
+import { content } from "@/cms/store";
 import Link from "next/link";
 import { concerns, site, telLink, whatsappLink } from "@/content/site";
-import { studioServices } from "@/content/services";
 import { Logo } from "./Logo";
 
-export function Footer() {
+export async function Footer() {
+  const { services } = await content();
+  const studioServices = services.filter(s=>s.concern==="studio");
   const year = new Date().getFullYear();
   const socials = Object.entries(site.social).filter(([, v]) => v);
   return (

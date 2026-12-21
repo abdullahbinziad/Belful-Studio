@@ -1,9 +1,9 @@
+import { content } from "@/cms/store";
 import type { Metadata } from "next";
 import { Container, PageHero } from "@/components/ui";
 import { ClientCard } from "@/components/clients/ClientCard";
 import { Stagger, StaggerItem } from "@/components/motion";
 import { Cta } from "@/components/sections/Blocks";
-import { clients } from "@/content/clients";
 
 export const metadata: Metadata = {
   title: "Our Clients | Renoun Studio",
@@ -11,7 +11,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/clients" },
 };
 
-export default function ClientsPage() {
+export default async function ClientsPage() {
+  const { clients } = await content();
   return (
     <>
       <PageHero eyebrow="Our clients" title="Our Valuable" accent="Clients." text="Meet the organizations that have worked with Renoun Studio." />

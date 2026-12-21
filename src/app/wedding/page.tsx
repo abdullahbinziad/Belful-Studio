@@ -1,22 +1,22 @@
+import { content } from "@/cms/store";
 import type { Metadata } from "next";
 import { Container, JsonLd } from "@/components/ui";
 import { Reveal, SplitWords, Stagger, StaggerItem } from "@/components/motion";
 import { Faq, PackageGrid } from "@/components/sections/Blocks";
-import { getService } from "@/content/services";
-import { packages } from "@/content/packages";
 import { site, whatsappLink } from "@/content/site";
-import { work, youtubeThumb, youtubeUrl } from "@/content/work";
+import { youtubeThumb, youtubeUrl } from "@/content/work";
 import { LiteYouTube } from "@/components/LiteYouTube";
 import { ArrowUpRight } from "@/components/icons";
 
-const s = getService("wedding-cinematography")!;
-
-export const metadata: Metadata = {
+export async function generateMetadata():Promise<Metadata>{
+  const { services } = await content();
+  const s = services.find(x=>x.slug==="wedding-cinematography")!;
+ return {
   title: s.metaTitle,
   description: s.metaDescription,
   alternates: { canonical: "/wedding" },
   openGraph: { title: s.metaTitle, description: s.metaDescription, url: "/wedding" },
-};
+};}
 
 const events = [
   { name: "Gaye Holud", text: "Colour, music and turmeric. We catch the laughter and the chaos." },
@@ -25,7 +25,9 @@ const events = [
   { name: "Pre-wedding", text: "A relaxed couple shoot before the day, in Dhaka or anywhere you love." },
 ];
 
-export default function WeddingPage() {
+export default async function WeddingPage() {
+  const { services,packages,work } = await content();
+  const s = services.find(x=>x.slug==="wedding-cinematography")!;
   const pkg = packages.filter((p) => p.concern === "wedding");
   const films = work.filter((w) => w.category === "Wedding" && w.youtubeId);
   return (

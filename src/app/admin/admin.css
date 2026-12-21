@@ -1,0 +1,251 @@
+body:has(.desk) {
+  overflow: hidden;
+}
+body:has(.desk) :is(header, footer),
+body:has(.desk) > :not(main, script, nextjs-portal) {
+  display: none;
+}
+.desk {
+  color-scheme: light;
+  position: fixed;
+  inset: 0;
+  background: #f0f5f6;
+  color: #102f39;
+  z-index: 500;
+  overflow: auto;
+  overscroll-behavior: contain;
+  font:
+    16px/1.45 var(--font-inter-tight),
+    sans-serif;
+}
+.desk fieldset {
+  min-width: 0;
+  border: none;
+  padding: 0;
+}
+.desk :is(.bar, .line, .publish, .record, .entry, nav button) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.desk .bar,
+.desk .publish {
+  padding: 12px max(4vw, 16px);
+  background: #082c39;
+  color: white;
+}
+.desk .bar strong {
+  font-size: 21px;
+  margin-right: auto;
+  letter-spacing: -1px;
+}
+.desk em {
+  color: #ff8583;
+  font-family: Georgia, serif;
+  font-weight: 400;
+}
+.desk button,
+.desk a {
+  cursor: pointer;
+  min-height: 44px;
+  border-radius: 12px;
+  padding: 11px 15px;
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.desk button {
+  background: white;
+  color: #103c49;
+  border: 1px solid #dbe5e7;
+}
+.desk button:hover {
+  background: #e1eef1;
+}
+.desk button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.desk button.primary {
+  background: #ff7774;
+  color: #122932;
+  border: none;
+  padding-inline: 22px;
+}
+.desk .shell {
+  display: grid;
+  grid-template-columns: 215px minmax(0, 1fr);
+  gap: 5vw;
+  max-width: 1100px;
+  margin: auto;
+  padding: 44px 24px 160px;
+}
+.desk nav {
+  position: sticky;
+  top: 22px;
+  align-self: start;
+  display: grid;
+  gap: 6px;
+}
+.desk nav button {
+  justify-content: space-between;
+  border: none;
+  background: transparent;
+  font-size: 16px;
+}
+.desk nav span {
+  font-size: 13px;
+  opacity: 0.8;
+}
+.desk nav button[aria-pressed="true"] {
+  background: #09485b;
+  color: white;
+}
+.desk small {
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #427080;
+  font-size: 11px;
+}
+.desk h1 {
+  font-size: clamp(34px, 5vw, 52px);
+  letter-spacing: -0.045em;
+  font-weight: 600;
+  margin: 4px 0 14px;
+}
+.desk .line {
+  justify-content: space-between;
+}
+.desk :is(input, textarea, select) {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  background: white;
+  border: 1px solid #cddde1;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 400;
+  margin: 6px 0 12px;
+  min-height: 46px;
+}
+.desk input[type="checkbox"] {
+  width: 26px;
+  min-height: 26px;
+}
+.desk .entry,
+.desk .fields,
+.desk .gate form {
+  background: white;
+  border: 1px solid #dce7eb;
+  border-radius: 18px;
+  padding: 12px;
+  margin-top: 10px;
+}
+.desk .record {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+  white-space: normal;
+  border: none;
+  font-size: 17px;
+  padding: 5px;
+  gap: 15px;
+  overflow-wrap: anywhere;
+}
+.desk .record span {
+  color: #698992;
+}
+.desk img {
+  width: 128px;
+  height: 94px;
+  object-fit: contain;
+}
+.desk .entry img {
+  width: 62px;
+  height: 54px;
+  flex-shrink: 0;
+}
+.desk p {
+  font-size: 14px;
+  font-weight: 400;
+  color: #56707b;
+}
+.desk .fields,
+.desk .gate form {
+  display: grid;
+  padding: clamp(18px, 4vw, 38px);
+  gap: 14px;
+  font-weight: 600;
+}
+.desk .remove {
+  color: #a42429;
+}
+.desk .publish {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  justify-content: flex-end;
+  padding-bottom: max(14px, env(safe-area-inset-bottom));
+  font-size: 14px;
+}
+.desk .publish div {
+  margin-right: auto;
+  overflow-wrap: anywhere;
+}
+.desk .gate {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: radial-gradient(at top right, #166379, #061e28 80%);
+}
+.desk .gate form {
+  width: min(100%, 410px);
+}
+@media (max-width: 740px) {
+  .desk .shell {
+    display: block;
+    padding: 0 14px 165px;
+  }
+  .desk nav {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    position: static;
+    padding: 14px 0;
+    scrollbar-width: none;
+    margin-bottom: 8px;
+  }
+  .desk .entry,
+  .desk .record {
+    gap: 5px;
+    padding: 6px;
+  }
+  .desk .record {
+    font-size: 14px;
+  }
+  .desk .entry img {
+    width: 36px;
+    height: 36px;
+  }
+  .desk .entry p,
+  .desk .record span {
+    display: none;
+  }
+  .desk button,
+  .desk a,
+  .desk button.primary {
+    padding-inline: 10px;
+    font-size: 14px;
+    min-width: 42px;
+  }
+  .desk .publish {
+    flex-wrap: wrap;
+  }
+  .desk .publish div {
+    width: 100%;
+  }
+  .desk .bar strong {
+    font-size: 18px;
+  }
+}

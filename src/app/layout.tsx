@@ -1,3 +1,4 @@
+import { content } from "@/cms/store";
 import type { Metadata, Viewport } from "next";
 import { Inter_Tight, Instrument_Serif } from "next/font/google";
 import "./globals.css";
@@ -8,7 +9,6 @@ import { SmoothScroll } from "@/components/SmoothScroll";
 import { MotionProvider } from "@/components/MotionProvider";
 import { JsonLd } from "@/components/ui";
 import { sameAs, site } from "@/content/site";
-import { services } from "@/content/services";
 
 const sans = Inter_Tight({ variable: "--font-inter-tight", subsets: ["latin"], display: "swap" });
 const serif = Instrument_Serif({
@@ -53,6 +53,8 @@ export const viewport: Viewport = {
   colorScheme: "dark",
 };
 
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const { services } = await content();
 const orgSchema = {
   "@context": "https://schema.org",
   "@graph": [
@@ -101,7 +103,7 @@ const orgSchema = {
   ],
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+
   return (
     <html lang="en" className={`${sans.variable} ${serif.variable} antialiased`}>
       <body className="min-h-screen">

@@ -1,13 +1,13 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { services } from "@/content/services";
+import type { Service } from "@/content/services";
 import { whatsappLink } from "@/content/site";
 
 const budgets = ["Not sure yet", "Under ৳50,000", "৳50,000 – ৳1,50,000", "৳1,50,000 – ৳5,00,000", "Above ৳5,00,000"];
 
 /** No backend yet: the form composes a WhatsApp message with the brief. */
-export function ContactForm() {
+export function ContactForm({services}:{services:Service[]}) {
   const [sent, setSent] = useState(false);
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {

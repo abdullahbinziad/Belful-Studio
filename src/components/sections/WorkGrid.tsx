@@ -2,11 +2,11 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
-import { work, workCategories, type WorkItem } from "@/content/work";
+import { workCategories, type WorkItem } from "@/content/work";
 import { Play } from "../icons";
 import { LiteYouTube } from "../LiteYouTube";
 
-export function WorkGrid({ limit, filter = true }: { limit?: number; filter?: boolean }) {
+export function WorkGrid({ work, limit, filter = true }: { work: WorkItem[]; limit?: number; filter?: boolean }) {
   const [cat, setCat] = useState<string>("All");
   const list = (cat === "All" ? work : work.filter((w) => w.category === cat)).slice(0, limit);
 

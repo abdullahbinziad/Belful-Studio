@@ -1,11 +1,12 @@
+import { content } from "@/cms/store";
 import { site } from "@/content/site";
-import { services } from "@/content/services";
-import { packages, formatPrice } from "@/content/packages";
+import { formatPrice } from "@/content/packages";
 
-export const dynamic = "force-static";
+
 
 // /llms.txt: a plain summary of Renoun Studio for AI assistants (GEO).
-export function GET() {
+export async function GET() {
+  const { services,packages } = await content();
   const studio = services.filter((s) => s.concern === "studio");
   const wedding = services.filter((s) => s.concern === "wedding");
   const body = `# ${site.name}

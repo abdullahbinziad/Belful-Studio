@@ -1,0 +1,24 @@
+# Renoun Studio CMS
+
+## Dokploy
+
+Use the Compose project with the web service behind HTTPS on port 3000. Preserve the original Host header. Set NEXT_PUBLIC_SITE_URL to the public origin. Set POSTGRES_PASSWORD and STUDIO_ADMIN_KEY to **different** random hex secrets, each generated with `openssl rand -hex 32`. Keep both in the deployment secret store. Never prefix either with NEXT_PUBLIC_. The database has no published host port. Preserve the studio-data volume on redeploys. Changing POSTGRES_PASSWORD alone will not rotate an initialized database password.
+
+For an existing PostgreSQL server run the web service separately with DATABASE_URL and STUDIO_ADMIN_KEY. Use a dedicated database and a role with table creation rights. For local development put these values in .env.local and run npm ci and npm run dev. Do not use production credentials in development.
+
+On the first request the server creates tables and seeds the existing content once. Without a database the public pages show bundled defaults and editing is disabled. A database outage also falls back to bundled content, which may be outdated. Check the logs and restore connectivity before publishing.
+
+## Editing
+
+Open /admin and sign in with STUDIO_ADMIN_KEY. This is one shared administrator account. Sessions last eight hours. Rotate the key and restart the web service to invalidate sessions. Limit login traffic at the reverse proxy.
+
+Select a section, search, add or edit an entry and use the arrows for ordering. Done returns to the list. Draft changes stay in the browser tab until Publish all writes a new revision. Previous version loads the preceding snapshot into the editor for review. Discard cancels edits. Reloading loses unpublished edits. A stale publish fails with 409 to protect more recent work.
+
+Use 11-character YouTube IDs for embedded videos. Keep service slugs stable to preserve incoming links. The dedicated wedding service and homepage remain present. Upload only public images (JPEG, PNG or WebP up to 3 MB). Files receive public URLs immediately and persist even after discarding a draft, so older revisions retain their images.
+
+## Operations
+
+Back up studio_content and studio_media with pg_dump before updates. Keep backups outside the container. Test restores on a separate database. History and media are retained until explicitly pruned. Check storage regularly.
+
+Run npm run lint and npm run build. For an integration test run a disposable PostgreSQL database and a fresh development server with a test key. Run the smoke test only against the disposable server, as it publishes sample content.
+Use `npm run dev -- -p 3210` then `STUDIO_TEST_DB=disposable node --env-file=.env.local tests/studio.mjs` with an empty test database.

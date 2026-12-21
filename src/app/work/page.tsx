@@ -1,10 +1,10 @@
+import { content } from "@/cms/store";
 import type { Metadata } from "next";
 import { Container, PageHero } from "@/components/ui";
 import { WorkGrid } from "@/components/sections/WorkGrid";
 import { Cta } from "@/components/sections/Blocks";
 import { LiteYouTube } from "@/components/LiteYouTube";
 import { Reveal } from "@/components/motion";
-import { work } from "@/content/work";
 
 export const metadata: Metadata = {
   title: "Our Work | TVC, Corporate, Event & Wedding Films | Renoun Studio Dhaka",
@@ -13,7 +13,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/work" },
 };
 
-export default function WorkPage() {
+export default async function WorkPage() {
+  const { work } = await content();
   const media = work.filter((w) => w.category === "News Media" && w.youtubeId);
   return (
     <>
@@ -49,7 +50,7 @@ export default function WorkPage() {
       <section className="pb-16">
         <Container>
           <h2 className="mb-10 text-4xl font-medium tracking-tight md:text-5xl">All work</h2>
-          <WorkGrid />
+          <WorkGrid work={work} />
         </Container>
       </section>
       <Cta />

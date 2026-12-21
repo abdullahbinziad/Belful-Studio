@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { clients } from "@/content/clients";
+import type { Content } from "@/cms/store";
 import { ClientCard } from "./ClientCard";
 
-export function ClientsCarousel() {
+export function ClientsCarousel({clients}:{clients: Content["clients"]}) {
   const scroller = useRef<HTMLDivElement>(null);
   const firstRow = useRef<HTMLDivElement>(null);
   const [paused, setPaused] = useState(false);
