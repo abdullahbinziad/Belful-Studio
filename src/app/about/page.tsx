@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import crewPhoto from "../../../public/images/belful-camera-crew-dhaka-event.webp";
+import crewPhoto from "../../../public/images/production/event-camera-operator.webp";
+import marketPortrait from "../../../public/images/production/market-day-portrait.webp";
+import summitPortrait from "../../../public/images/production/ai-summit-portrait.webp";
 import { Container, PageHero, SectionHeading } from "@/components/ui";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion";
 import { Cta } from "@/components/sections/Blocks";
@@ -57,13 +59,14 @@ export default function AboutPage() {
       <section className="py-16 md:py-24">
         <Container className="grid items-center gap-12 md:grid-cols-12">
           <Reveal className="md:col-span-6">
-            <figure className="relative overflow-hidden rounded-3xl">
+            <figure className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-smoke">
               <Image
                 src={crewPhoto}
                 alt="Belful camera operator setting up a cinema camera on a tripod at an outdoor event in Bangladesh"
+                fill
                 placeholder="blur"
                 sizes="(min-width: 768px) 50vw, 100vw"
-                className="h-auto w-full"
+                className="object-cover object-left event-photo-grade"
               />
               <figcaption className="absolute bottom-4 left-4 rounded-full bg-black/50 px-4 py-2 text-xs tracking-wide backdrop-blur">
                 On location · Event coverage
@@ -84,6 +87,28 @@ export default function AboutPage() {
                 ))}
               </ul>
             </Reveal>
+          </div>
+        </Container>
+      </section>
+
+      <section aria-labelledby="off-set-heading" className="py-16 md:py-24">
+        <Container>
+          <h2 id="off-set-heading" className="mb-8 text-4xl font-medium tracking-tight md:mb-12 md:text-6xl">
+            Away from <span className="font-serif font-normal text-gold italic">the camera.</span>
+          </h2>
+          <div className="grid gap-5 md:grid-cols-2">
+            <figure className="group">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-smoke">
+                <Image src={marketPortrait} alt="A candid portrait at a busy outdoor market" fill placeholder="blur" sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw" className="object-cover object-[50%_38%] transition-transform duration-700 group-hover:scale-[1.025]" />
+              </div>
+              <figcaption className="mt-3 text-sm text-paper/65">A candid moment</figcaption>
+            </figure>
+            <figure className="group">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-smoke">
+                <Image src={summitPortrait} alt="A Belful team member at the Bangladesh AI Business Summit 2026" fill placeholder="blur" sizes="(min-width: 1280px) 600px, (min-width: 768px) 50vw, 100vw" className="object-cover object-[50%_45%] transition-transform duration-700 group-hover:scale-[1.025]" />
+              </div>
+              <figcaption className="mt-3 text-sm text-paper/65">Bangladesh AI Business Summit 2026</figcaption>
+            </figure>
           </div>
         </Container>
       </section>

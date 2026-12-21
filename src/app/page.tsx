@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Hero } from "@/components/sections/Hero";
-import { Showreel } from "@/components/sections/Showreel";
+import { OnLocation } from "@/components/sections/OnLocation";
 import { Marquee } from "@/components/sections/Marquee";
 import { ServiceList } from "@/components/sections/ServiceList";
 import { WorkGrid } from "@/components/sections/WorkGrid";
@@ -42,7 +42,7 @@ export default function Home() {
       />
       <Hero />
       <Marquee items={["TVC & OVC", "Brand films", "Live streaming", "Event coverage", "Product photography", "Wedding films", "Reels & social"]} />
-      <Showreel />
+      <OnLocation />
 
       {/* Concerns */}
       <section className="py-20 md:py-32">

@@ -57,6 +57,11 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* Non-destructive grade: the original portrait and facial features stay intact. */
+.event-photo-grade {
+  filter: brightness(1.1) contrast(1.06) saturate(1.16);
+}
+
 ::selection {
   background: var(--color-gold);
   color: var(--color-ink);
