@@ -4,6 +4,7 @@ import { OnLocation } from "@/components/sections/OnLocation";
 import { Marquee } from "@/components/sections/Marquee";
 import { ServiceList } from "@/components/sections/ServiceList";
 import { WorkGrid } from "@/components/sections/WorkGrid";
+import { Team } from "@/components/sections/Team";
 import { Cta, Faq } from "@/components/sections/Blocks";
 import { Container, SectionHeading, ButtonLink, JsonLd } from "@/components/ui";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion";
@@ -117,6 +118,8 @@ export default function Home() {
           </Stagger>
         </Container>
       </section>
+
+      <Team />
 
       {/* FAQ */}
       <section className="py-20 md:py-32">

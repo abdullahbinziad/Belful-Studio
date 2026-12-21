@@ -1,0 +1,38 @@
+import type { Metadata } from "next";
+import { Container, PageHero } from "@/components/ui";
+import { Stagger, StaggerItem } from "@/components/motion";
+import { Cta } from "@/components/sections/Blocks";
+import { TeamCard } from "@/components/team/TeamCard";
+import { displayTeamMembers, isTeamPreview } from "@/content/team";
+
+export const metadata: Metadata = {
+  title: "Our Team | Belful Studio",
+  description: "Meet the people behind Belful's creative production studio, from concept and cinematography to post-production.",
+  alternates: { canonical: "/team" },
+};
+
+export default function TeamPage() {
+  return (
+    <>
+      <PageHero
+        eyebrow="Our team"
+        title="The people behind"
+        accent="every frame."
+        text="Meet the creatives and production professionals who bring stories to life at Belful."
+      />
+      <section aria-label="Team members" className="pb-20 md:pb-32">
+        <Container>
+          {isTeamPreview && <p className="mb-6 text-sm text-paper/55">Team profiles are being added.</p>}
+          <Stagger className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {displayTeamMembers.map((member) => (
+              <StaggerItem key={member.id} className="h-full min-w-0">
+                <TeamCard member={member} sizes="(min-width: 1280px) 290px, (min-width: 1024px) 30vw, (min-width: 640px) 46vw, 100vw" />
+              </StaggerItem>
+            ))}
+          </Stagger>
+        </Container>
+      </section>
+      <Cta />
+    </>
+  );
+}

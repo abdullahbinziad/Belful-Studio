@@ -35,6 +35,7 @@ ${packages.map((p) => `- ${p.concern === "wedding" ? "Wedding" : "Studio"} / ${p
 - [Portfolio](${site.url}/work)
 - [Packages](${site.url}/packages)
 - [About](${site.url}/about)
+- [Team](${site.url}/team)
 - [Contact](${site.url}/contact)
 `;
   return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });

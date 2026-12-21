@@ -48,6 +48,7 @@ export const nav = [
   { label: "Wedding", href: "/wedding" },
   { label: "Packages", href: "/packages" },
   { label: "About", href: "/about" },
+  { label: "Team", href: "/team" },
 ];
 
 export function telLink() {

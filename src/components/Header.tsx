@@ -49,7 +49,7 @@ export function Header() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`rounded-full px-4 py-2 text-sm transition-colors ${
+                className={`rounded-full px-3 py-2 text-sm transition-colors xl:px-4 ${
                   active ? "text-paper bg-white/8" : "text-paper/70 hover:text-paper"
                 }`}
               >
@@ -92,7 +92,7 @@ export function Header() {
             animate={{ clipPath: "inset(0 0 0% 0)" }}
             exit={{ clipPath: "inset(0 0 100% 0)" }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-0 z-40 flex flex-col bg-ink px-6 pt-28 pb-10 lg:hidden"
+            className="fixed inset-0 z-40 flex flex-col overflow-y-auto overscroll-contain bg-ink px-6 pt-24 pb-8 lg:hidden"
           >
             <nav aria-label="Mobile" className="flex flex-col">
               {[{ label: "Home", href: "/" }, ...nav, { label: "Contact", href: "/contact" }].map((item, i) => (
@@ -111,7 +111,7 @@ export function Header() {
                 </motion.div>
               ))}
             </nav>
-            <div className="mt-auto grid grid-cols-2 gap-3">
+            <div className="mt-auto grid shrink-0 grid-cols-2 gap-3 pt-6">
               <a href={telLink()} className="rounded-full border border-white/20 py-3.5 text-center font-medium">
                 Call now
               </a>
