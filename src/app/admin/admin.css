@@ -586,3 +586,76 @@ body:has(.desk) > :not(main, script, nextjs-portal) {
   vertical-align: middle;
   width: 16px;
 }
+.desk
+  :is(
+    .pageTools,
+    .pager,
+    .pageTools form,
+    .pager form,
+    .pageTools label,
+    .pager label,
+    .pager > div
+  ) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #455474;
+  font-variant-numeric: tabular-nums;
+}
+.desk :is(.pageTools, .pager) {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  padding: 10px 0;
+  gap: 12px;
+}
+.desk .pager {
+  margin-top: 16px;
+  border-top: 1px solid #dbe4f0;
+  padding-top: 16px;
+}
+.desk :is(.pageTools, .pager) :is(input, select) {
+  width: 80px;
+  min-height: 44px;
+  padding: 8px;
+  margin: 0;
+  font-size: 16px;
+}
+.desk .pageTools select {
+  width: 106px;
+}
+.desk .pager > div {
+  gap: 4px;
+}
+.desk .pager > div button {
+  min-width: 0;
+  width: 42px;
+  padding: 0;
+  justify-content: center;
+  border-radius: 10px;
+}
+.desk .pager button[aria-label] {
+  font-size: 22px;
+}
+.desk .pager button[aria-current] {
+  background: #476cde;
+  color: white;
+  border-color: #476cde;
+}
+@media (max-width: 740px) {
+  .desk .pager > div {
+    order: -1;
+    width: 100%;
+    justify-content: center;
+  }
+  .desk .pager > div button {
+    flex: 0 1 44px;
+  }
+  .desk .pager input {
+    width: 64px;
+  }
+  .desk .pageTools form {
+    order: 2;
+  }
+}

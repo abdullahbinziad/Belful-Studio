@@ -1,5 +1,12 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
+import {
+  PageSize,
+  Pagination,
+  paginate,
+  preferredSize,
+  type Size,
+} from "./Pagination";
 import type { Content } from "@/cms/store";
 import { workCategories } from "@/content/work";
 type Section = keyof Content;
@@ -83,6 +90,8 @@ const labels: Record<string, string> = {
   idealFor: "Ideal for",
 };
 export default function Dashboard() {
+  const [size, setSize] = useState<Size>(10);
+  const [page, setPage] = useState(1);
   const [home, setHome] = useState(true);
   const [compact, setCompact] = useState(false);
   const [query, setQuery] = useState("");
@@ -181,6 +190,12 @@ export default function Dashboard() {
       </div>
     );
   const rows: Row[] = draft[section];
+  const matches = rows
+    .map((r, i) => ({ r, i }))
+    .filter(({ r }) =>
+      title(r).toLowerCase().includes(search.trim().toLowerCase()),
+    );
+  const range = paginate(matches, size, page);
   const row = index === null ? null : rows[index];
   function update(list: Row[]) {
     setDraft((prev) => prev && { ...prev, [section]: list });
@@ -192,6 +207,7 @@ export default function Dashboard() {
   function move(i: number, by: number) {
     const list = rows.slice();
     list.splice(i + by, 0, ...list.splice(i, 1));
+    if (!search.trim()) setPage(Math.floor((i + by) / range.limit) + 1);
     update(list);
   }
   function open(i: number | null) {
@@ -200,7 +216,12 @@ export default function Dashboard() {
   }
   function go(k: Section | null, i: number | null = null) {
     setHome(k === null);
-    if (k) select(k);
+    if (k) {
+      select(k);
+      const preference = preferredSize(k);
+      setSize(preference);
+      setPage(preference === "all" ? 1 : Math.floor((i ?? 0) / preference) + 1);
+    }
     filter("");
     setQuery("");
     open(i);
@@ -365,6 +386,9 @@ export default function Dashboard() {
                             : {}),
                         },
                       ]);
+                      setPage(
+                        size === "all" ? 1 : Math.floor(rows.length / size) + 1,
+                      );
                       open(rows.length);
                     }}
                   >
@@ -380,58 +404,69 @@ export default function Dashboard() {
                   aria-label="Search entries"
                   placeholder={"Search " + names[section].toLowerCase()}
                   value={search}
-                  onChange={(e) => filter(e.target.value)}
+                  onChange={(e) => {
+                    filter(e.target.value);
+                    setPage(1);
+                  }}
                 />
-                {!rows.some((r) =>
-                  title(r).toLowerCase().includes(search.toLowerCase()),
-                ) && <p>No entries found.</p>}
-                {rows.map(
-                  (r, i) =>
-                    title(r).toLowerCase().includes(search.toLowerCase()) && (
-                      <div className="entry" key={i}>
-                        <button className="record" onClick={() => open(i)}>
-                          {r.image || r.logo || r.cover ? (
-                            <Preview
-                              src={String(r.image || r.logo || r.cover)}
-                            />
-                          ) : (
-                            <span>{String(i + 1).padStart(2, "0")}</span>
+                {section !== "hero" && (
+                  <PageSize
+                    key={section}
+                    section={section}
+                    size={size}
+                    range={range}
+                    onSize={(n) => {
+                      setSize(n);
+                      setPage(1);
+                    }}
+                  />
+                )}
+                {!matches.length && <p>No entries found.</p>}
+                {range.visible.map(({ r, i }) => (
+                  <div className="entry" key={i}>
+                    <button className="record" onClick={() => open(i)}>
+                      {r.image || r.logo || r.cover ? (
+                        <Preview src={String(r.image || r.logo || r.cover)} />
+                      ) : (
+                        <span>{String(i + 1).padStart(2, "0")}</span>
+                      )}
+                      <div>
+                        {title(r)}
+                        <p>
+                          {String(
+                            r.label ||
+                              r.designation ||
+                              r.category ||
+                              r.concern ||
+                              r.accent ||
+                              "",
                           )}
-                          <div>
-                            {title(r)}
-                            <p>
-                              {String(
-                                r.label ||
-                                  r.designation ||
-                                  r.category ||
-                                  r.concern ||
-                                  r.accent ||
-                                  "",
-                              )}
-                            </p>
-                          </div>
-                        </button>
-                        {rows.length > 1 && (
-                          <>
-                            <button
-                              disabled={!i}
-                              aria-label="Move up"
-                              onClick={() => move(i, -1)}
-                            >
-                              ↑
-                            </button>
-                            <button
-                              disabled={i === rows.length - 1}
-                              aria-label="Move down"
-                              onClick={() => move(i, 1)}
-                            >
-                              ↓
-                            </button>
-                          </>
-                        )}
-                        <button onClick={() => open(i)}>Edit</button>
+                        </p>
                       </div>
-                    ),
+                    </button>
+                    {rows.length > 1 && (
+                      <>
+                        <button
+                          disabled={!i}
+                          aria-label="Move up"
+                          onClick={() => move(i, -1)}
+                        >
+                          ↑
+                        </button>
+                        <button
+                          disabled={i === rows.length - 1}
+                          aria-label="Move down"
+                          onClick={() => move(i, 1)}
+                        >
+                          ↓
+                        </button>
+                      </>
+                    )}
+                    <button onClick={() => open(i)}>Edit</button>
+                  </div>
+                ))}
+                {section !== "hero" && matches.length > 0 && (
+                  <Pagination range={range} onPage={setPage} />
                 )}
               </>
             ) : (
