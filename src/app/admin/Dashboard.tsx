@@ -1,4 +1,10 @@
 "use client";
+import dynamic from "next/dynamic";
+import { kinds, statuses } from "@/content/postTypes";
+const RichEditor = dynamic(() => import("./RichEditor"), {
+  ssr: false,
+  loading: () => <p>Loading editor…</p>,
+});
 import { useState, useEffect, useRef } from "react";
 import {
   PageSize,
@@ -12,6 +18,7 @@ import { workCategories } from "@/content/work";
 type Section = keyof Content;
 type Snapshot = { body: Content; revision: number; saved: string };
 const names = {
+  posts: "Posts",
   hero: "Homepage",
   work: "Portfolio",
   services: "Services",
@@ -20,6 +27,19 @@ const names = {
   team: "Team",
 };
 const templates = {
+  posts: {
+    title: "",
+    kind: "Blog",
+    slug: "",
+    author: "Renoun Studio",
+    body: "",
+    cover: "",
+    alt: "",
+    summary: "",
+    metaTitle: "",
+    metaDescription: "",
+    status: "Draft",
+  },
   hero: {
     eyebrow: "",
     title: "",
@@ -82,7 +102,7 @@ const labels: Record<string, string> = {
   youtubeId: "YouTube ID · 11 characters",
   videoUrl: "Video URL · HTTPS",
   price: "Price in BDT · blank for custom quote",
-  slug: "Service URL slug",
+  slug: "URL slug",
   alt: "Image description",
   imagePosition: "Image position",
   metaTitle: "SEO title",
@@ -434,7 +454,8 @@ export default function Dashboard() {
                         {title(r)}
                         <p>
                           {String(
-                            r.label ||
+                            (r.status ? r.kind + " · " + r.status : "") ||
+                              r.label ||
                               r.designation ||
                               r.category ||
                               r.concern ||
@@ -471,15 +492,61 @@ export default function Dashboard() {
               </>
             ) : (
               <div className="fields">
+                {section === "posts" && (
+                  <p>
+                    Use a lowercase URL slug like dhaka-film. Draft posts stay
+                    private. Save all also publishes other pending site changes.
+                  </p>
+                )}
                 {Object.keys(templates[section]).map((k) => {
                   const value = row[k],
                     v = String(value ?? ""),
                     choices =
-                      k === "category"
-                        ? workCategories
-                        : k === "concern"
-                          ? ["studio", "wedding"]
-                          : null;
+                      k === "kind"
+                        ? kinds
+                        : k === "status"
+                          ? statuses
+                          : k === "category"
+                            ? workCategories
+                            : k === "concern"
+                              ? ["studio", "wedding"]
+                              : null;
+                  if (k === "body" || k === "intro") {
+                    const html =
+                      k === "intro"
+                        ? String(
+                            row.richIntro ??
+                              (value as string[])
+                                .map(
+                                  (t) =>
+                                    "<p>" +
+                                    t
+                                      .replaceAll("&", "&amp;")
+                                      .replaceAll("<", "&lt;") +
+                                    "</p>",
+                                )
+                                .join(""),
+                          )
+                        : v;
+                    return (
+                      <div key={k}>
+                        {k === "intro" ? "Introduction" : "Article body"}
+                        <RichEditor
+                          key={section + index}
+                          html={html}
+                          onChange={(next) =>
+                            field(k === "intro" ? "richIntro" : k, next)
+                          }
+                          upload={async (file) =>
+                            (await api("upload", file)).url
+                          }
+                          preview={async (html) =>
+                            (await api("preview", { html })).html
+                          }
+                        />
+                      </div>
+                    );
+                  }
                   if (k === "faqs") {
                     const pairs = value as { q: string; a: string }[];
                     return (
@@ -686,11 +753,11 @@ export default function Dashboard() {
           onClick={() =>
             run(async () => {
               load(await api("save", { body: draft, revision: live.revision }));
-              notice("Published successfully");
+              notice("Saved · Draft posts stay private");
             })
           }
         >
-          Publish all
+          Save all
         </button>
       </div>
     </fieldset>
@@ -703,6 +770,7 @@ function Preview({ src }: { src: string }) {
 }
 const sections = Object.keys(names) as Section[];
 const icons = {
+  posts: "M4 3h16v18H4z M8 8h8 M8 12h8 M8 16h5",
   arrow: "M5 19L19 5M6 5H19V18",
   dashboard: "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
   hero: "M3 10l9-7 9 7v11h-7v-7h-4v7H3z",

@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next";
 import { site } from "@/content/site";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const { services } = await content();
+  const { services, posts } = await content();
   const now = new Date();
   const pages: [string, number][] = [
     ["", 1],
@@ -17,6 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ["/contact", 0.7],
   ];
   return [
+    ...(posts.length ? [{url:site.url+"/insights"},...posts.map(p=>({url:site.url+"/insights/"+p.slug}))] : []),
     ...pages.map(([path, priority]) => ({ url: `${site.url}${path}`, lastModified: now, changeFrequency: "weekly" as const, priority })),
     ...services
       .filter((s) => s.concern === "studio")

@@ -38,7 +38,27 @@ async function api(action, data, expected = 200) {
   assert.equal((await fetch(origin + url)).status, 200);
   s.body.clients[0].logo = url;
   s.body.clients[0].name = "Studio fixture";
+  const post = {
+    title: "Studio notes",
+    slug: "studio-notes",
+    kind: "Blog",
+    author: "Editor",
+    cover: "",
+    body: "<p><strong>Studio</strong></p><script>alert(1)</script>",
+  };
+  s.body.posts = [
+    { ...post, status: "Published" },
+    { ...post, slug: "hidden-notes", status: "Draft" },
+  ];
   await api("save", s);
+  const article = await (await fetch(origin + "/insights/studio-notes")).text();
+  assert(article.includes("<strong>Studio</strong>"));
+  assert(!article.includes("alert(1)"));
+  assert.equal((await fetch(origin + "/insights/hidden-notes")).status, 404);
+  const map = await (await fetch(origin + "/sitemap.xml")).text();
+  assert(
+    map.includes("/insights/studio-notes") && !map.includes("hidden-notes"),
+  );
   await api("save", s, 409);
   assert.equal((await api("previous")).revision, 1);
   assert.equal((await api("load")).body.clients[0].name, "Studio fixture");

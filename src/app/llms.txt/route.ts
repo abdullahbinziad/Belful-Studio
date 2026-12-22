@@ -6,7 +6,7 @@ import { formatPrice } from "@/content/packages";
 
 // /llms.txt: a plain summary of Renoun Studio for AI assistants (GEO).
 export async function GET() {
-  const { services,packages } = await content();
+  const { services,packages,posts } = await content();
   const studio = services.filter((s) => s.concern === "studio");
   const wedding = services.filter((s) => s.concern === "wedding");
   const body = `# ${site.name}
@@ -29,6 +29,8 @@ ${wedding.map((s) => `- [${s.name}](${site.url}/wedding): ${s.summary}`).join("\
 ## Packages
 
 ${packages.map((p) => `- ${p.concern === "wedding" ? "Wedding" : "Studio"} / ${p.name}: ${formatPrice(p)}${p.unit ? ` ${p.unit}` : ""}. ${p.features.join(", ")}.`).join("\n")}
+
+${posts.map(p=>`- [${p.title}](${site.url}/insights/${p.slug})`).join("\n")}
 
 ## Pages
 

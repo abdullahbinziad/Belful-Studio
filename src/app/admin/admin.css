@@ -391,7 +391,7 @@ body:has(.desk) > :not(main, script, nextjs-portal) {
 .desk .widgets {
   display: grid;
   gap: 16px;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   margin-top: 14px;
 }
 .desk .stats button {
@@ -658,4 +658,107 @@ body:has(.desk) > :not(main, script, nextjs-portal) {
   .desk .pageTools form {
     order: 2;
   }
+}
+.desk .fields {
+  grid-template-columns: minmax(0, 1fr);
+}
+.desk .rich {
+  margin-top: 8px;
+  border: 1px solid #d2dce8;
+  border-radius: 14px;
+  background: white;
+  min-width: 0;
+}
+.desk .rich.expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  overflow: auto;
+  border-radius: 0;
+  overscroll-behavior: contain;
+}
+.desk .tools {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  padding: 8px;
+  background: #f3f6fb;
+  border-radius: 12px;
+  position: sticky;
+  top: 69px;
+  z-index: 1;
+}
+.desk .expanded .tools {
+  top: 0;
+}
+.desk .tools :is(select, button, input) {
+  min-height: 36px;
+  margin: 0;
+  width: auto;
+  font-size: 14px;
+  padding: 6px 9px;
+  border-radius: 7px;
+}
+.desk .tools input[type="color"] {
+  width: 42px;
+  padding: 3px;
+}
+.desk .tools input[hidden] {
+  display: none;
+}
+.desk .tools button[aria-pressed="true"] {
+  background: #385dcc;
+  color: white;
+}
+.desk .tools [aria-label="Italic"] {
+  font-style: italic;
+}
+.desk .tools [aria-label="Underline"] {
+  text-decoration: underline;
+}
+.desk .tools [aria-label="Strike"] {
+  text-decoration: line-through;
+}
+.desk .rich .articleCopy {
+  min-height: 320px;
+  padding: 20px;
+  color: #1a2c42;
+  outline: none;
+}
+.desk .expanded .articleCopy {
+  max-width: 900px;
+  margin: auto;
+  min-height: 70vh;
+}
+.desk .rich .articleCopy :is(p, a) {
+  font: inherit;
+  color: inherit;
+  padding: 0;
+  white-space: inherit;
+}
+.desk .rich .articleCopy a {
+  color: #446acf;
+}
+.desk .rich > p {
+  padding: 10px 16px;
+  border-top: 1px solid #edf1fa;
+}
+@media (max-width: 820px) {
+  .desk .tools {
+    display: grid;
+    grid-template-rows: auto auto;
+    grid-auto-flow: column;
+    overflow-x: auto;
+    top: 68px;
+  }
+  .desk .tools :is(select, button) {
+    min-height: 44px;
+  }
+  .desk .rich .articleCopy {
+    padding: 12px;
+  }
+}
+.desk .publish {
+  z-index: 2;
 }

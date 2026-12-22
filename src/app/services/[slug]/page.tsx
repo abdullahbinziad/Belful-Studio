@@ -88,7 +88,7 @@ export default async function ServicePage({ params }: PageProps<"/services/[slug
       <section className="py-16 md:py-24">
         <Container className="grid gap-14 md:grid-cols-12">
           <div className="space-y-6 text-lg text-paper/70 md:col-span-7">
-            {s.intro.map((p) => (
+            {s.richIntro!==undefined?<div className="articleCopy" dangerouslySetInnerHTML={{__html:s.richIntro}}/>:s.intro.map((p) => (
               <Reveal key={p}><p>{p}</p></Reveal>
             ))}
             <Reveal>

@@ -1,3 +1,4 @@
+import { clean } from "@/cms/rich";
 import { NextRequest, NextResponse } from "next/server";
 import { createHash, randomBytes, randomUUID } from "node:crypto";
 import { authenticate } from "@/cms/admin";
@@ -66,6 +67,12 @@ export async function POST(req: NextRequest) {
       const id = randomUUID();
       await db`insert into studio_media values(${id},${mime},${b})`;
       return NextResponse.json({ url: "/media/" + id });
+    }
+    if (action === "preview") {
+      const { html } = await req.json();
+      if (typeof html !== "string" || html.length > 250000)
+        return fail("Article too long");
+      return NextResponse.json({ html: clean(html) });
     }
     if (action === "save") {
       const { body, revision } = await req.json();

@@ -1,3 +1,5 @@
+import { clean } from "./rich";
+import { kinds, statuses } from "@/content/postTypes";
 import "server-only";
 import postgres from "postgres";
 import { cache } from "react";
@@ -18,8 +20,33 @@ const link = z.url({ protocol: /^https$/ });
 const concern = z.enum(["studio", "wedding"]);
 const lines = z.array(text).max(100);
 const collection = <T extends z.ZodType>(type: T) => z.array(type).max(500);
+const rich = z.string().max(250000).transform(clean);
 export const schema = z
   .object({
+    posts: collection(
+      z
+        .object({
+          title: text,
+          slug: z
+            .string()
+            .max(160)
+            .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+          kind: z.enum(kinds),
+          status: z.enum(statuses),
+          author: text,
+          cover: image.or(z.literal("")),
+          alt: optional,
+          summary: optional,
+          metaTitle: optional,
+          metaDescription: optional,
+          body: rich,
+        })
+        .refine(
+          (p) =>
+            p.status === "Draft" || !!p.body.replace(/<[^>]*>/g, "").trim(),
+          "Published posts need text",
+        ),
+    ).default([]),
     hero: z
       .array(
         z.object({
@@ -89,6 +116,7 @@ export const schema = z
         metaDescription: text,
         summary: text,
         intro: lines,
+        richIntro: rich.optional(),
         deliverables: lines,
         idealFor: lines,
         faqs: z.array(z.object({ q: text, a: text })),
@@ -108,13 +136,14 @@ export const schema = z
   .refine(
     (d) =>
       [
+        d.posts.map((p) => p.slug),
         d.services.map((s) => s.slug),
         d.clients.map((c) => c.id),
         d.team.map((t) => t.id),
         d.packages.map((p) => p.name),
         d.work.map((w) => w.title),
       ].every((a) => new Set(a).size === a.length),
-    "Duplicate name, ID or service URL",
+    "Duplicate name, ID or URL",
   );
 export type Content = z.infer<typeof schema>;
 const seed = schema.parse({
@@ -175,7 +204,11 @@ export const content = cache(async (): Promise<Content> => {
   await connection();
   if (!sql) return seed;
   try {
-    return (await latest()).body;
+    const body = (await latest()).body;
+    return {
+      ...body,
+      posts: body.posts.filter((p) => p.status === "Published"),
+    };
   } catch {
     console.error("Studio database unavailable. Serving bundled content.");
     return seed;

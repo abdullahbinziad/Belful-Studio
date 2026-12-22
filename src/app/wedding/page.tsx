@@ -128,7 +128,7 @@ export default async function WeddingPage() {
           <Reveal>
             <h2 className="font-serif text-5xl leading-none md:text-6xl">What&apos;s <span className="italic text-rose">included</span></h2>
             <div className="mt-8 space-y-5 text-lg text-rose-ink/75">
-              {s.intro.map((p) => <p key={p}>{p}</p>)}
+              {s.richIntro!==undefined?<div className="articleCopy" dangerouslySetInnerHTML={{__html:s.richIntro}}/>:s.intro.map((p) => <p key={p}>{p}</p>)}
             </div>
           </Reveal>
           <Reveal delay={0.1}>

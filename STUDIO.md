@@ -22,3 +22,11 @@ Back up studio_content and studio_media with pg_dump before updates. Keep backup
 
 Run npm run lint and npm run build. For an integration test run a disposable PostgreSQL database and a fresh development server with a test key. Run the smoke test only against the disposable server, as it publishes sample content.
 Use `npm run dev -- -p 3210` then `STUDIO_TEST_DB=disposable node --env-file=.env.local tests/studio.mjs` with an empty test database.
+
+## Writing articles
+
+In Posts choose Add, give the post a title and a unique lowercase slug, and choose its type. Use the editor for headings, media, links and tables. On phones swipe the toolbar horizontally. Preview shows the sanitized article body. Focus expands the editor.
+
+Choose Draft and Save all to store a private post. Choose Published and Save all to list it under /insights and include it in the sitemap. Saving applies all pending dashboard changes together. Changing a published post to Draft removes its public page. Uploaded images remain publicly accessible by URL. Keep the same slug to preserve links.
+
+Service introductions also use the editor. Unedited introductions still use their original paragraphs.
