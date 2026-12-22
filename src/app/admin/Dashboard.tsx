@@ -1,5 +1,5 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import type { Content } from "@/cms/store";
 import { workCategories } from "@/content/work";
 type Section = keyof Content;
@@ -83,6 +83,10 @@ const labels: Record<string, string> = {
   idealFor: "Ideal for",
 };
 export default function Dashboard() {
+  const [home, setHome] = useState(true);
+  const [compact, setCompact] = useState(false);
+  const [query, setQuery] = useState("");
+  const drawer = useRef<HTMLDialogElement>(null);
   const [live, setLive] = useState<Snapshot>();
   const [draft, setDraft] = useState<Content>();
   const [section, select] = useState<Section>("clients");
@@ -100,7 +104,10 @@ export default function Dashboard() {
     let active = true;
     api("load")
       .then((s) => {
-        if (active) load(s);
+        if (active) {
+          load(s);
+          setCompact(localStorage.getItem("renounRail") === "small");
+        }
       })
       .catch((e) => {
         if (active) notice(e.message);
@@ -191,302 +198,419 @@ export default function Dashboard() {
     edit(i);
     document.querySelector(".desk")?.scrollTo(0, 0);
   }
-  return (
-    <fieldset disabled={busy}>
-      <div className="bar">
-        <strong>
-          Renoun <em>Studio</em>
-        </strong>
-        <a href="/" target="_blank" rel="noreferrer">
-          View site ↗
-        </a>
+  function go(k: Section | null, i: number | null = null) {
+    setHome(k === null);
+    if (k) select(k);
+    filter("");
+    setQuery("");
+    open(i);
+    drawer.current?.close();
+  }
+  const menu = (
+    <div className="rail">
+      <div className="brand">
+        <span>R</span>
+        <b>Renoun Studio</b>
         <button
-          onClick={() => {
-            if (!dirty || confirm("Discard edits and sign out?"))
-              run(async () => {
-                await api("logout");
-                setLive(undefined);
-                setDraft(undefined);
-              });
-          }}
+          className="mobile"
+          aria-label="Close navigation"
+          onClick={() => drawer.current?.close()}
         >
-          Sign out
+          ✕
         </button>
       </div>
-      <div className="shell">
-        <nav>
-          {(Object.keys(names) as Section[]).map((k) => (
-            <button
-              key={k}
-              aria-pressed={k === section}
-              onClick={() => {
-                select(k);
-                filter("");
-                open(null);
-              }}
-            >
-              {names[k]} <span>{draft[k].length}</span>
-            </button>
-          ))}
-        </nav>
-        <div className="panel">
-          <small>CONTENT / {names[section].toUpperCase()}</small>
-          <div className="line">
-            <h1>{row ? "Edit entry" : names[section]}</h1>
-            {row ? (
-              <button onClick={() => open(null)}>← List</button>
-            ) : (
-              section !== "hero" && (
-                <button
-                  className="primary"
-                  onClick={() => {
-                    filter("");
-                    update([
-                      ...rows,
-                      {
-                        ...templates[section],
-                        ...(["team", "clients"].includes(section)
-                          ? { id: crypto.randomUUID() }
-                          : {}),
-                      },
-                    ]);
-                    open(rows.length);
-                  }}
-                >
-                  ＋ Add
-                </button>
-              )
-            )}
-          </div>
-          {!row ? (
-            <>
-              <input
-                type="search"
-                aria-label="Search entries"
-                placeholder={"Search " + names[section].toLowerCase()}
-                value={search}
-                onChange={(e) => filter(e.target.value)}
-              />
-              {!rows.some((r) =>
-                title(r).toLowerCase().includes(search.toLowerCase()),
-              ) && <p>No entries found.</p>}
-              {rows.map(
-                (r, i) =>
-                  title(r).toLowerCase().includes(search.toLowerCase()) && (
-                    <div className="entry" key={i}>
-                      <button className="record" onClick={() => open(i)}>
-                        {r.image || r.logo || r.cover ? (
-                          <Preview src={String(r.image || r.logo || r.cover)} />
-                        ) : (
-                          <span>{String(i + 1).padStart(2, "0")}</span>
-                        )}
-                        <div>
-                          {title(r)}
-                          <p>
-                            {String(
-                              r.label ||
-                                r.designation ||
-                                r.category ||
-                                r.concern ||
-                                r.accent ||
-                                "",
-                            )}
-                          </p>
-                        </div>
-                      </button>
-                      {rows.length > 1 && (
-                        <>
-                          <button
-                            disabled={!i}
-                            aria-label="Move up"
-                            onClick={() => move(i, -1)}
-                          >
-                            ↑
-                          </button>
-                          <button
-                            disabled={i === rows.length - 1}
-                            aria-label="Move down"
-                            onClick={() => move(i, 1)}
-                          >
-                            ↓
-                          </button>
-                        </>
-                      )}
-                      <button onClick={() => open(i)}>Edit</button>
-                    </div>
-                  ),
+      <nav aria-label="Studio navigation">
+        <small>Workspace</small>
+        <button
+          title="Dashboard"
+          aria-label="Dashboard"
+          aria-pressed={home}
+          onClick={() => go(null)}
+        >
+          <Icon id="dashboard" />
+          <b>Dashboard</b>
+        </button>
+        <small>Content</small>
+        {sections.map((k) => (
+          <button
+            key={k}
+            title={names[k]}
+            aria-label={names[k]}
+            aria-pressed={!home && section === k}
+            onClick={() => go(k)}
+          >
+            <Icon id={k} />
+            <b>{names[k]}</b>
+            <span>{draft[k].length}</span>
+          </button>
+        ))}
+      </nav>
+      <button
+        className="exit"
+        title="Sign out"
+        aria-label="Sign out"
+        onClick={() => {
+          if (!dirty || confirm("Discard edits and sign out?"))
+            run(async () => {
+              await api("logout");
+              go(null);
+              setLive(undefined);
+              setDraft(undefined);
+            });
+        }}
+      >
+        <Icon id="exit" />
+        <b>Sign out</b>
+      </button>
+    </div>
+  );
+  const results = query.trim()
+    ? sections.flatMap((k) =>
+        draft[k]
+          .map((r, i) => ({ k, i, r }))
+          .filter(({ r }) =>
+            JSON.stringify(Object.values(r))
+              .toLowerCase()
+              .includes(query.trim().toLowerCase()),
+          ),
+      )
+    : [];
+  return (
+    <fieldset disabled={busy} className={compact ? "compact" : ""}>
+      <aside>{menu}</aside>
+      <dialog
+        aria-label="Menu"
+        ref={drawer}
+        onClick={(e) => {
+          if (e.target === drawer.current) drawer.current.close();
+        }}
+      >
+        {menu}
+      </dialog>
+      <div className="bar">
+        <button
+          aria-label={compact ? "Expand sidebar" : "Collapse sidebar"}
+          aria-expanded={!compact}
+          className="desktop"
+          onClick={() => {
+            localStorage.setItem("renounRail", compact ? "wide" : "small");
+            setCompact(!compact);
+          }}
+        >
+          <Icon id="menu" />
+        </button>
+        <button
+          aria-label="Open navigation"
+          className="mobile"
+          onClick={() => drawer.current?.showModal()}
+        >
+          <Icon id="menu" />
+        </button>
+        <div className="find">
+          <Icon id="search" />
+          <input
+            type="search"
+            aria-label="Search all content"
+            placeholder="Search…"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Escape") setQuery("");
+              if (e.key === "Enter" && results.length)
+                go(results[0].k, results[0].i);
+            }}
+          />
+          {query.trim() && (
+            <div className="hits">
+              {results.length ? (
+                results.map(({ k, i, r }) => (
+                  <button key={k + i} onClick={() => go(k, i)}>
+                    {title(r)}
+                    <p>{names[k]}</p>
+                  </button>
+                ))
+              ) : (
+                <p>No matches</p>
               )}
-            </>
-          ) : (
-            <div className="fields">
-              {Object.keys(templates[section]).map((k) => {
-                const value = row[k],
-                  v = String(value ?? ""),
-                  choices =
-                    k === "category"
-                      ? workCategories
-                      : k === "concern"
-                        ? ["studio", "wedding"]
-                        : null;
-                if (k === "faqs") {
-                  const pairs = value as { q: string; a: string }[];
-                  return (
-                    <div key={k}>
-                      FAQs
-                      {pairs.map((pair, i) => (
-                        <div key={i}>
-                          {(["q", "a"] as const).map((key) => (
-                            <textarea
-                              key={key}
-                              aria-label={key === "q" ? "Question" : "Answer"}
-                              placeholder={key === "q" ? "Question" : "Answer"}
-                              value={pair[key]}
-                              onChange={(e) =>
-                                field(
-                                  k,
-                                  pairs.map((p, j) =>
-                                    i === j
-                                      ? { ...p, [key]: e.target.value }
-                                      : p,
-                                  ),
-                                )
-                              }
-                            />
-                          ))}
-                          <button
-                            onClick={() =>
-                              field(
-                                k,
-                                pairs.filter((_, j) => j !== i),
-                              )
-                            }
-                          >
-                            Remove FAQ
-                          </button>
-                        </div>
-                      ))}{" "}
-                      <button
-                        onClick={() => field(k, [...pairs, { q: "", a: "" }])}
-                      >
-                        ＋ FAQ
-                      </button>
-                    </div>
-                  );
-                }
-                return (
-                  <label key={k}>
-                    {labels[k] || k[0].toUpperCase() + k.slice(1)}
-                    {["image", "cover", "logo"].includes(k) ? (
-                      <>
-                        {v && <Preview src={v} />}
-                        <input
-                          type="file"
-                          accept="image/png,image/jpeg,image/webp"
-                          onChange={(e) => {
-                            const file = e.target.files?.[0];
-                            if (file)
-                              run(async () => {
-                                if (file.size > 3000000)
-                                  throw Error("Maximum 3 MB");
-                                field(k, (await api("upload", file)).url);
-                              });
-                          }}
-                        />
-                        <input
-                          aria-label="Local image path"
-                          value={v}
-                          onChange={(e) => field(k, e.target.value)}
-                        />
-                      </>
-                    ) : choices ? (
-                      <select
-                        disabled={section === "services"}
-                        value={v}
-                        onChange={(e) => field(k, e.target.value)}
-                      >
-                        {choices.map((c) => (
-                          <option key={c}>{c}</option>
-                        ))}
-                      </select>
-                    ) : k === "featured" ? (
-                      <input
-                        type="checkbox"
-                        checked={!!value}
-                        onChange={(e) => field(k, e.target.checked)}
-                      />
-                    ) : Array.isArray(value) ? (
-                      <>
-                        {" "}
-                        · one per line
-                        <textarea
-                          rows={5}
-                          value={value.join("\n")}
-                          onChange={(e) =>
-                            field(
-                              k,
-                              e.target.value ? e.target.value.split("\n") : [],
-                            )
-                          }
-                        />
-                      </>
-                    ) : [
-                        "description",
-                        "summary",
-                        "blurb",
-                        "metaDescription",
-                        "tagline",
-                      ].includes(k) ? (
-                      <textarea
-                        rows={4}
-                        value={v}
-                        onChange={(e) => field(k, e.target.value)}
-                      />
-                    ) : (
-                      <input
-                        disabled={k === "slug" && row.concern === "wedding"}
-                        type={
-                          k === "price"
-                            ? "number"
-                            : k === "tone"
-                              ? "color"
-                              : "text"
-                        }
-                        value={v}
-                        onChange={(e) =>
-                          field(
-                            k,
-                            k === "price"
-                              ? e.target.value === ""
-                                ? null
-                                : Number(e.target.value)
-                              : e.target.value,
-                          )
-                        }
-                      />
-                    )}
-                  </label>
-                );
-              })}
-              <div className="line">
-                {section !== "hero" &&
-                  row.slug !== "wedding-cinematography" && (
-                    <button
-                      className="remove"
-                      onClick={() => {
-                        if (confirm("Remove " + title(row) + " from draft?")) {
-                          update(rows.filter((_, i) => i !== index));
-                          open(null);
-                        }
-                      }}
-                    >
-                      Delete
-                    </button>
-                  )}
-                <button onClick={() => open(null)}>Done ✓</button>
-              </div>
             </div>
           )}
         </div>
+        <a href="/" target="_blank" rel="noreferrer" aria-label="View site">
+          <span>View site</span> <Icon id="arrow" />
+        </a>
+        <strong title="Administrator">A</strong>
+      </div>
+      <div className="shell" onClick={() => setQuery("")}>
+        {home ? (
+          <Overview data={draft} go={go} live={live} dirty={dirty} />
+        ) : (
+          <div className="panel">
+            <small>CONTENT / {names[section].toUpperCase()}</small>
+            <div className="line">
+              <h1>{row ? "Edit entry" : names[section]}</h1>
+              {row ? (
+                <button onClick={() => open(null)}>← List</button>
+              ) : (
+                section !== "hero" && (
+                  <button
+                    className="primary"
+                    onClick={() => {
+                      filter("");
+                      update([
+                        ...rows,
+                        {
+                          ...templates[section],
+                          ...(["team", "clients"].includes(section)
+                            ? { id: crypto.randomUUID() }
+                            : {}),
+                        },
+                      ]);
+                      open(rows.length);
+                    }}
+                  >
+                    ＋ Add
+                  </button>
+                )
+              )}
+            </div>
+            {!row ? (
+              <>
+                <input
+                  type="search"
+                  aria-label="Search entries"
+                  placeholder={"Search " + names[section].toLowerCase()}
+                  value={search}
+                  onChange={(e) => filter(e.target.value)}
+                />
+                {!rows.some((r) =>
+                  title(r).toLowerCase().includes(search.toLowerCase()),
+                ) && <p>No entries found.</p>}
+                {rows.map(
+                  (r, i) =>
+                    title(r).toLowerCase().includes(search.toLowerCase()) && (
+                      <div className="entry" key={i}>
+                        <button className="record" onClick={() => open(i)}>
+                          {r.image || r.logo || r.cover ? (
+                            <Preview
+                              src={String(r.image || r.logo || r.cover)}
+                            />
+                          ) : (
+                            <span>{String(i + 1).padStart(2, "0")}</span>
+                          )}
+                          <div>
+                            {title(r)}
+                            <p>
+                              {String(
+                                r.label ||
+                                  r.designation ||
+                                  r.category ||
+                                  r.concern ||
+                                  r.accent ||
+                                  "",
+                              )}
+                            </p>
+                          </div>
+                        </button>
+                        {rows.length > 1 && (
+                          <>
+                            <button
+                              disabled={!i}
+                              aria-label="Move up"
+                              onClick={() => move(i, -1)}
+                            >
+                              ↑
+                            </button>
+                            <button
+                              disabled={i === rows.length - 1}
+                              aria-label="Move down"
+                              onClick={() => move(i, 1)}
+                            >
+                              ↓
+                            </button>
+                          </>
+                        )}
+                        <button onClick={() => open(i)}>Edit</button>
+                      </div>
+                    ),
+                )}
+              </>
+            ) : (
+              <div className="fields">
+                {Object.keys(templates[section]).map((k) => {
+                  const value = row[k],
+                    v = String(value ?? ""),
+                    choices =
+                      k === "category"
+                        ? workCategories
+                        : k === "concern"
+                          ? ["studio", "wedding"]
+                          : null;
+                  if (k === "faqs") {
+                    const pairs = value as { q: string; a: string }[];
+                    return (
+                      <div key={k}>
+                        FAQs
+                        {pairs.map((pair, i) => (
+                          <div key={i}>
+                            {(["q", "a"] as const).map((key) => (
+                              <textarea
+                                key={key}
+                                aria-label={key === "q" ? "Question" : "Answer"}
+                                placeholder={
+                                  key === "q" ? "Question" : "Answer"
+                                }
+                                value={pair[key]}
+                                onChange={(e) =>
+                                  field(
+                                    k,
+                                    pairs.map((p, j) =>
+                                      i === j
+                                        ? { ...p, [key]: e.target.value }
+                                        : p,
+                                    ),
+                                  )
+                                }
+                              />
+                            ))}
+                            <button
+                              onClick={() =>
+                                field(
+                                  k,
+                                  pairs.filter((_, j) => j !== i),
+                                )
+                              }
+                            >
+                              Remove FAQ
+                            </button>
+                          </div>
+                        ))}{" "}
+                        <button
+                          onClick={() => field(k, [...pairs, { q: "", a: "" }])}
+                        >
+                          ＋ FAQ
+                        </button>
+                      </div>
+                    );
+                  }
+                  return (
+                    <label key={k}>
+                      {labels[k] || k[0].toUpperCase() + k.slice(1)}
+                      {["image", "cover", "logo"].includes(k) ? (
+                        <>
+                          {v && <Preview src={v} />}
+                          <input
+                            type="file"
+                            accept="image/png,image/jpeg,image/webp"
+                            onChange={(e) => {
+                              const file = e.target.files?.[0];
+                              if (file)
+                                run(async () => {
+                                  if (file.size > 3000000)
+                                    throw Error("Maximum 3 MB");
+                                  field(k, (await api("upload", file)).url);
+                                });
+                            }}
+                          />
+                          <input
+                            aria-label="Local image path"
+                            value={v}
+                            onChange={(e) => field(k, e.target.value)}
+                          />
+                        </>
+                      ) : choices ? (
+                        <select
+                          disabled={section === "services"}
+                          value={v}
+                          onChange={(e) => field(k, e.target.value)}
+                        >
+                          {choices.map((c) => (
+                            <option key={c}>{c}</option>
+                          ))}
+                        </select>
+                      ) : k === "featured" ? (
+                        <input
+                          type="checkbox"
+                          checked={!!value}
+                          onChange={(e) => field(k, e.target.checked)}
+                        />
+                      ) : Array.isArray(value) ? (
+                        <>
+                          {" "}
+                          · one per line
+                          <textarea
+                            rows={5}
+                            value={value.join("\n")}
+                            onChange={(e) =>
+                              field(
+                                k,
+                                e.target.value
+                                  ? e.target.value.split("\n")
+                                  : [],
+                              )
+                            }
+                          />
+                        </>
+                      ) : [
+                          "description",
+                          "summary",
+                          "blurb",
+                          "metaDescription",
+                          "tagline",
+                        ].includes(k) ? (
+                        <textarea
+                          rows={4}
+                          value={v}
+                          onChange={(e) => field(k, e.target.value)}
+                        />
+                      ) : (
+                        <input
+                          disabled={k === "slug" && row.concern === "wedding"}
+                          type={
+                            k === "price"
+                              ? "number"
+                              : k === "tone"
+                                ? "color"
+                                : "text"
+                          }
+                          value={v}
+                          onChange={(e) =>
+                            field(
+                              k,
+                              k === "price"
+                                ? e.target.value === ""
+                                  ? null
+                                  : Number(e.target.value)
+                                : e.target.value,
+                            )
+                          }
+                        />
+                      )}
+                    </label>
+                  );
+                })}
+                <div className="line">
+                  {section !== "hero" &&
+                    row.slug !== "wedding-cinematography" && (
+                      <button
+                        className="remove"
+                        onClick={() => {
+                          if (
+                            confirm("Remove " + title(row) + " from draft?")
+                          ) {
+                            update(rows.filter((_, i) => i !== index));
+                            open(null);
+                          }
+                        }}
+                      >
+                        Delete
+                      </button>
+                    )}
+                  <button onClick={() => open(null)}>Done ✓</button>
+                </div>
+              </div>
+            )}
+          </div>
+        )}
       </div>
       <div className="publish">
         <div role="status">
@@ -541,4 +665,160 @@ function Preview({ src }: { src: string }) {
   if (!/^\/(images|media)\//.test(src)) return null;
   // eslint-disable-next-line @next/next/no-img-element
   return <img src={src} alt="" />;
+}
+const sections = Object.keys(names) as Section[];
+const icons = {
+  arrow: "M5 19L19 5M6 5H19V18",
+  dashboard: "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
+  hero: "M3 10l9-7 9 7v11h-7v-7h-4v7H3z",
+  work: "M3 6h12v12H3z M15 10l6-3v10l-6-3z",
+  services: "M12 3l10 5-10 5L2 8z M2 12l10 5 10-5 M2 16l10 5 10-5",
+  packages: "M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5 M12 12v10 M8 5l9 5",
+  clients: "M3 7h18v14H3z M8 7V3h8v4 M3 12q9 4 18 0 M12 13v3",
+  team: "M15 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2 M12 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M16 3q7 4 0 8 M17 14q5 1 5 7",
+  exit: "M10 3H3v18h7 M10 12h12 M17 7l5 5-5 5",
+  menu: "M3 6h18M3 12h12M3 18h18",
+  search: "M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0 M15 15l6 6",
+};
+function Icon({ id }: { id: keyof typeof icons }) {
+  return (
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+    >
+      <path d={icons[id]} />
+    </svg>
+  );
+}
+function Overview({
+  data,
+  go,
+  live,
+  dirty,
+}: {
+  data: Content;
+  go: (k: Section, i?: number) => void;
+  live: Snapshot;
+  dirty: boolean;
+}) {
+  const counts = workCategories.map(
+    (c) => data.work.filter((w) => w.category === c).length,
+  );
+  const max = Math.max(...counts, 1);
+  const wedding = data.packages.filter((p) => p.concern === "wedding").length;
+  const total = data.packages.length;
+  return (
+    <div className="overview">
+      <div className="line">
+        <h1>Dashboard</h1>
+        <p>{dirty ? "Draft overview" : "Published content"}</p>
+      </div>
+      <div className="stats">
+        {sections.map((k) => (
+          <button key={k} onClick={() => go(k)}>
+            <Icon id={k} />
+            {names[k]}
+            <strong>{data[k].length}</strong>
+          </button>
+        ))}
+      </div>
+      <div className="widgets">
+        <article>
+          <div className="line">
+            <h2>Portfolio breakdown</h2>
+            <button onClick={() => go("work")}>
+              Manage <Icon id="arrow" />
+            </button>
+          </div>
+          <p>Projects by category</p>
+          <div className="bars">
+            {counts.map((n, i) => (
+              <div key={i}>
+                <span>{workCategories[i]}</span>
+                <div>
+                  <div style={{ width: (n / max) * 100 + "%" }} />
+                </div>
+                <b>{n}</b>
+              </div>
+            ))}
+          </div>
+        </article>
+        <article>
+          <h2>Package mix</h2>
+          <div
+            className="ring"
+            style={{
+              background: total
+                ? "conic-gradient(#5076ee " +
+                  (100 - (wedding / total) * 100) +
+                  "%, #48d1bb 0)"
+                : "#edf2fb",
+            }}
+          >
+            <strong>{total}</strong>
+          </div>
+          <div className="legend">
+            <span>
+              Studio <b>{total - wedding}</b>
+            </span>
+            <span>
+              Wedding <b>{wedding}</b>
+            </span>
+          </div>
+          <button onClick={() => go("packages")}>
+            Manage packages <Icon id="arrow" />
+          </button>
+        </article>
+        <article>
+          <div className="line">
+            <h2>Client directory</h2>
+            <button onClick={() => go("clients")}>
+              View all <Icon id="arrow" />
+            </button>
+          </div>
+          {data.clients.slice(0, 4).map((c, i) => (
+            <button
+              className="shortcut"
+              key={c.id}
+              onClick={() => go("clients", i)}
+            >
+              <Preview src={c.logo} />
+              {c.name}
+              <span>
+                <Icon id="arrow" />
+              </span>
+            </button>
+          ))}
+          {!data.clients.length && <p>No clients yet</p>}
+        </article>
+        <article>
+          <h2>Publishing</h2>
+          <p>Last published</p>
+          <h3>
+            {new Date(live.saved).toLocaleString("en-GB", {
+              dateStyle: "medium",
+              timeStyle: "short",
+            })}
+          </h3>
+          <p>Version {live.revision}</p>
+          <h3>Pending changes</h3>
+          <p>
+            {sections
+              .filter(
+                (k) => JSON.stringify(data[k]) !== JSON.stringify(live.body[k]),
+              )
+              .map((k) => names[k])
+              .join(", ") || "All changes published"}
+          </p>
+        </article>
+      </div>
+    </div>
+  );
 }
