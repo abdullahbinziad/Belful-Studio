@@ -6,7 +6,7 @@ Use the Compose project with the web service behind HTTPS on port 3000. Preserve
 
 For an existing PostgreSQL server run the web service separately with DATABASE_URL and STUDIO_ADMIN_KEY. Use a dedicated database and a role with table creation rights. For local development put these values in .env.local and run npm ci and npm run dev. Do not use production credentials in development.
 
-At startup the server seeds the admin account. On the first content request the server creates content tables and seeds the existing content once. Without a database the public pages show bundled defaults and editing is disabled. A database outage during startup blocks initialization. A later outage falls back to bundled content, which may be outdated. Check the logs and restore connectivity before publishing.
+At startup the server seeds the admin account. At startup the server also initializes content and runs the one-time insights-launch-v1 seed. Existing posts (including drafts with matching slugs) take precedence. Preserve studio_seeds in backups to keep deleted articles from returning. Without a database the public pages show bundled defaults and editing is disabled. A database outage during startup blocks initialization. A later outage falls back to bundled content, which may be outdated. Check the logs and restore connectivity before publishing.
 
 ## Editing
 

@@ -1,3 +1,4 @@
+import { launchPosts } from "@/content/launchPosts";
 import { clean } from "./rich";
 import { kinds, statuses } from "@/content/postTypes";
 import "server-only";
@@ -147,6 +148,7 @@ export const schema = z
   );
 export type Content = z.infer<typeof schema>;
 const seed = schema.parse({
+  posts: launchPosts,
   clients,
   services,
   packages,
@@ -172,15 +174,37 @@ const url = process.env.DATABASE_URL;
 const sql = url
   ? postgres(url, { max: 5, connect_timeout: 4, idle_timeout: 20 })
   : null;
-async function init() {
-  if (!sql) throw Error("DATABASE_URL required");
+export async function initializeContent(sql: postgres.Sql) {
   await sql.begin(async (tx) => {
     await tx`select pg_advisory_xact_lock(758923)`;
     await tx`create table if not exists studio_content (revision serial primary key, body jsonb not null, saved timestamptz default now())`;
     await tx`create table if not exists studio_media (id uuid primary key, mime text not null, data bytea not null)`;
     await tx`create table if not exists studio_sessions (token text primary key, expires timestamptz not null)`;
-    await tx`insert into studio_content(body) select ${tx.json(seed)} where not exists(select 1 from studio_content)`;
+    await tx`create table if not exists studio_seeds (name text primary key, applied_at timestamptz default now())`;
+    const applied =
+      await tx`insert into studio_seeds(name) values('insights-launch-v1') on conflict do nothing returning name`;
+    if (!applied.length) return;
+    const [current] =
+      await tx`select body from studio_content order by revision desc limit 1`;
+    if (!current) {
+      await tx`insert into studio_content(body) values(${tx.json(seed)})`;
+      return;
+    }
+    const existing = schema.parse(current.body).posts;
+    const slugs = new Set(existing.map((p) => p.slug));
+    const additions = seed.posts.filter((p) => !slugs.has(p.slug));
+    if (!additions.length) return;
+    const merged = {
+      ...current.body,
+      posts: [...(current.body.posts ?? []), ...additions],
+    };
+    schema.parse(merged);
+    await tx`insert into studio_content(body) values(${tx.json(merged)})`;
   });
+}
+async function init() {
+  if (!sql) throw Error("DATABASE_URL required");
+  await initializeContent(sql);
   return sql;
 }
 let ready: ReturnType<typeof init> | undefined;
